@@ -20,6 +20,8 @@ tag @a remove mm_was_murderer
 tag @a remove mm_was_jester
 tag @a remove mm_jester_shot
 tag @e[tag=gold_active] remove gold_active
+tag @a remove mshowera
+tag @a remove mshower_spawned
 
 #TEST IF GAME CAN START | PATH 1.4.1
 

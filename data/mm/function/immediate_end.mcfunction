@@ -3,6 +3,17 @@
 execute run tellraw @a {"text":"Game over!","color":"gray","italic":true}
 execute run scoreboard players set PvpTimer pvptimer -1
 
+#Stop meteor shower from spamming
+tag @a remove mshowera
+tag @a remove mshower_spawned
+kill @e[type=minecraft:armor_stand,tag=mshowerb]
+kill @e[type=minecraft:armor_stand,tag=mshower_stand]
+scoreboard players remove #showerTime meteorTimer 1
+scoreboard players reset #showerTime meteorTimer
+setblock 1217 205 190 minecraft:air
+setblock 1291 216 200 minecraft:air
+setblock 1214 205 183 minecraft:redstone_block
+
 function mm:stats/credit_played
 
 #JESTER WIN | overrides every other result

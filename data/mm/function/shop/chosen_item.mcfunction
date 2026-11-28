@@ -7,10 +7,10 @@ execute if entity @s[nbt={equipment:{offhand:{components:{"minecraft:custom_data
 execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_detective_glow_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
 execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_freeze_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
 execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
-execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_murderer_glow_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
+execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_murderer_deceive_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
 execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_rocket_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
-
-
+execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_killsound_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
+execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
 
 execute if score @s HasShopItem matches 1 run tellraw @s {"text":"You already bought an item!","color":"red"}
 execute if score @s HasShopItem matches 1 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
@@ -76,6 +76,19 @@ execute if score @s ChosenItem matches 10 if score @s HasShopItem matches 0 if s
 execute if score @s ChosenItem matches 10 if score @s HasShopItem matches 0 if score @s gold matches 20.. run item replace entity @s hotbar.4 with minecraft:crossbow[minecraft:custom_data={mm_shop_rocket_real:1b},minecraft:custom_name={"text":"Rocket Launcher","color":"aqua","italic":false},minecraft:enchantments={"minecraft:multishot":1},minecraft:charged_projectiles=[{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{explosions:[{shape:"large_ball",colors:[16711680],has_trail:false,has_twinkle:false}],flight_duration:1}}},{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{explosions:[{shape:"large_ball",colors:[16711680],has_trail:false,has_twinkle:false}],flight_duration:1}}},{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{explosions:[{shape:"large_ball",colors:[16711680],has_trail:false,has_twinkle:false}],flight_duration:1}}}],minecraft:tooltip_display={hidden_components:["minecraft:charged_projectiles"]}]
 execute if score @s ChosenItem matches 10 if score @s HasShopItem matches 0 if score @s gold matches 20.. run scoreboard players remove @s gold 20
 
+#Jester
+#bone
+execute if score @s ChosenItem matches 11 if score @s HasShopItem matches 0 if score @s gold matches ..1 run tellraw @s {"text":"Not enough gold!","color":"red"}
+execute if score @s ChosenItem matches 11 if score @s HasShopItem matches 0 if score @s gold matches ..1 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
+execute if score @s ChosenItem matches 11 if score @s HasShopItem matches 0 if score @s gold matches 2.. run item replace entity @s hotbar.4 with minecraft:bone[minecraft:custom_data={mm_shop_killsound_real:1b},minecraft:custom_name={"text":"Fake Kill Sound","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s ChosenItem matches 11 if score @s HasShopItem matches 0 if score @s gold matches 2.. run scoreboard players remove @s gold 2
+
+
+#arrow
+execute if score @s ChosenItem matches 13 if score @s HasShopItem matches 0 if score @s gold matches ..19 run tellraw @s {"text":"Not enough gold!","color":"red"}
+execute if score @s ChosenItem matches 13 if score @s HasShopItem matches 0 if score @s gold matches ..19 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
+execute if score @s ChosenItem matches 13 if score @s HasShopItem matches 0 if score @s gold matches 20.. run item replace entity @s hotbar.4 with minecraft:arrow[minecraft:custom_data={mm_shop_frenzy_real:1b},minecraft:custom_name={"text":"Detective Rapid-Fires Arrows","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s ChosenItem matches 13 if score @s HasShopItem matches 0 if score @s gold matches 20.. run scoreboard players remove @s gold 20
 
 #Refresh gold ingot
 execute if items entity @s inventory.0 minecraft:gold_ingot[minecraft:custom_data={mm_shop_gold:1b}] run item replace entity @s inventory.0 with air

@@ -34,3 +34,13 @@ execute if entity @s[team=murderer] if score shop_murderer_deceive config matche
 
 execute if entity @s[team=murderer] if score shop_murderer_rocket config matches 1 run item replace entity @s inventory.15 with minecraft:crossbow[minecraft:custom_data={mm_shop_item:1b},minecraft:custom_name={"text":"One-time rocket launcher","color":"aqua","italic":false},minecraft:lore=[{"text":"20 Gold","color":"gold","italic":false}]]
 execute if entity @s[team=murderer] if score shop_murderer_rocket config matches 0 run item replace entity @s inventory.15 with minecraft:gray_stained_glass_pane[minecraft:custom_data={mm_shop_item:1b},minecraft:custom_name={"text":"Item Disabled","color":"gray","italic":true}]
+
+#Jester items
+execute if entity @s[team=jester] if score shop_jester_killsound config matches 1 run item replace entity @s inventory.11 with minecraft:bone[minecraft:custom_data={mm_shop_item:1b},minecraft:custom_name={"text":"Fake Kill Sound","color":"aqua","italic":false},minecraft:lore=[{"text":"2 Gold","color":"gold","italic":false}]]
+execute if entity @s[team=jester] if score shop_jester_killsound config matches 0 run item replace entity @s inventory.11 with minecraft:gray_stained_glass_pane[minecraft:custom_data={mm_shop_item:1b},minecraft:custom_name={"text":"Item Disabled","color":"gray","italic":true}]
+
+
+
+
+execute if entity @s[team=jester] if score shop_jester_frenzy config matches 1 run item replace entity @s inventory.15 with minecraft:arrow[minecraft:custom_data={mm_shop_item:1b},minecraft:custom_name={"text":"Detective Rapid-Fires Arrows for 2 seconds","color":"aqua","italic":false},minecraft:lore=[{"text":"20 Gold","color":"gold","italic":false}]]
+execute if entity @s[team=jester] if score shop_jester_frenzy config matches 0 run item replace entity @s inventory.15 with minecraft:gray_stained_glass_pane[minecraft:custom_data={mm_shop_item:1b},minecraft:custom_name={"text":"Item Disabled","color":"gray","italic":true}]

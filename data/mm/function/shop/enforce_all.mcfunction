@@ -18,6 +18,11 @@ execute if entity @s[team=murderer] if items entity @s player.cursor minecraft:s
 execute if entity @s[team=murderer] if items entity @s player.cursor minecraft:player_head[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 9
 execute if entity @s[team=murderer] if items entity @s player.cursor minecraft:crossbow[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 10
 
+#Jester
+execute if entity @s[team=jester] if items entity @s player.cursor minecraft:bone[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 11
+
+execute if entity @s[team=jester] if items entity @s player.cursor minecraft:arrow[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 13
+
 execute unless score @s ChosenItem matches -1 run function mm:shop/chosen_item
 
 data modify storage mm:temp index set value 0

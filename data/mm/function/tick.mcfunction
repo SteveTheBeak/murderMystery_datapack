@@ -49,6 +49,9 @@ execute as @a if score @s mm_disc_cd matches ..0 if entity @s[x=-421,y=9,z=683,d
 #Run function to clear totem display after used
 function mm:shop/clear_extralife_display
 
+#Run function to start detective frenzy
+function mm:shop/frenzy_tick
+
 #Run function to give back sword after freeze
 function mm:shop/freeze_tick
 
@@ -81,6 +84,9 @@ execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_murderer_deceive_real:1b}}}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_rocket_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_killsound_real:1b}}}}] run tag @s add keep
+
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{id:"minecraft:trial_key"}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{id:"minecraft:ominous_trial_key"}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{id:"minecraft:rotten_flesh"}}] run tag @s add keep
@@ -245,7 +251,7 @@ execute if score PvpTimer pvptimer matches 1.. run execute as @e[x=1412,y=200,z=
 #Bottom
 execute if score PvpTimer pvptimer matches 1.. run execute as @e[x=1077,y=199,z=341,dx=335,dy=3,dz=-412] run tp @s 1223 214 184 90 0
 #Top
-execute if score PvpTimer pvptimer matches 1.. run execute as @e[x=1077,y=270,z=341,dx=335,dy=-3,dz=-412] run tp @s 1223 214 184 90 0
+execute if score PvpTimer pvptimer matches 1.. run execute as @e[x=1077,y=270,z=341,dx=335,dy=-3,dz=-412,type=!armor_stand] run tp @s 1223 214 184 90 0
 
 #Spectator limits for cathedral map
 #West wall

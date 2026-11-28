@@ -2,6 +2,8 @@
 
 scoreboard players set GameActive config 1
 
+scoreboard players set #frenzyTimer temp 0
+
 clear @a
 kill @e[tag=dead_body]
 kill @e[tag=mm_detective_pickup]
