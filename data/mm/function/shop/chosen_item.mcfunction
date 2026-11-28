@@ -11,6 +11,7 @@ execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_sh
 execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_rocket_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
 execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_killsound_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
 execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
+execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_swap_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
 
 execute if score @s HasShopItem matches 1 run tellraw @s {"text":"You already bought an item!","color":"red"}
 execute if score @s HasShopItem matches 1 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
@@ -82,8 +83,11 @@ execute if score @s ChosenItem matches 11 if score @s HasShopItem matches 0 if s
 execute if score @s ChosenItem matches 11 if score @s HasShopItem matches 0 if score @s gold matches ..1 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
 execute if score @s ChosenItem matches 11 if score @s HasShopItem matches 0 if score @s gold matches 2.. run item replace entity @s hotbar.4 with minecraft:bone[minecraft:custom_data={mm_shop_killsound_real:1b},minecraft:custom_name={"text":"Fake Kill Sound","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
 execute if score @s ChosenItem matches 11 if score @s HasShopItem matches 0 if score @s gold matches 2.. run scoreboard players remove @s gold 2
-
-
+#stick (ender pearl)
+execute if score @s ChosenItem matches 12 if score @s HasShopItem matches 0 if score @s gold matches ..9 run tellraw @s {"text":"Not enough gold!","color":"red"}
+execute if score @s ChosenItem matches 12 if score @s HasShopItem matches 0 if score @s gold matches ..9 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
+execute if score @s ChosenItem matches 12 if score @s HasShopItem matches 0 if score @s gold matches 10.. run item replace entity @s hotbar.4 with minecraft:stick[minecraft:custom_data={mm_shop_swap_real:1b},minecraft:item_model="minecraft:ender_pearl",minecraft:custom_name={"text":"Swap","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s ChosenItem matches 12 if score @s HasShopItem matches 0 if score @s gold matches 10.. run scoreboard players remove @s gold 10
 #arrow
 execute if score @s ChosenItem matches 13 if score @s HasShopItem matches 0 if score @s gold matches ..19 run tellraw @s {"text":"Not enough gold!","color":"red"}
 execute if score @s ChosenItem matches 13 if score @s HasShopItem matches 0 if score @s gold matches ..19 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2

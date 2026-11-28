@@ -85,7 +85,7 @@ execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_murderer_deceive_real:1b}}}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_rocket_real:1b}}}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_killsound_real:1b}}}}] run tag @s add keep
-
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_swap_real:1b}}}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{id:"minecraft:trial_key"}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{id:"minecraft:ominous_trial_key"}}] run tag @s add keep

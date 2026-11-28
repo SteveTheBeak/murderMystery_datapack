@@ -6,5 +6,8 @@ execute unless entity @a[team=detective,gamemode=!spectator] run return run tell
 #Consume the arrow
 clear @s minecraft:arrow[minecraft:custom_data={mm_shop_frenzy_real:1b}]
 
+#Play a witch sound effect
+execute at @a[team=detective] as @a[distance=..15] run playsound minecraft:entity.witch.celebrate master @s ~ ~ ~ 1 1
+
 #Start the frenzy: 40 ticks = 2 seconds
 scoreboard players set #frenzyTimer temp 40
