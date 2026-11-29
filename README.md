@@ -38,10 +38,13 @@ Detective:
 Murderer:
 /summon minecraft:interaction ~-0.2 ~1.0 ~ {Rotation:[-90f,0f],Tags:["murderer_shop"],width:1.0,height:1.0}
 /summon minecraft:text_display ~-0.2 ~1.5 ~ {Rotation:[-90f,0f],Tags:["murderer_shop_display"],text:{text:"Murderer",color:"red"},billboard:"fixed"}
+Jester:
+/summon minecraft:interaction ~-0.2 ~1.0 ~ {Rotation:[-90f,0f],Tags:["jester_shop"],width:1.0,height:1.0}
+/summon minecraft:text_display ~-0.2 ~1.5 ~ {Rotation:[-90f,0f],Tags:["jester_shop_display"],text:{text:"Jester",color:"light_purple"},billboard:"fixed"}
 
-#Personal stats display
+Personal stats display
 /summon minecraft:text_display ~ ~ ~ {Rotation:[90f,0f],Tags:["stats_display"],text:{text:"Stats",color:"green"},billboard:"fixed"}
-#Leaderboard display
+Leaderboard display
 /summon minecraft:text_display ~ ~ ~ {Rotation:[90f,0f],Tags:["leaderboard_display","leaderboard_left"],text:{text:"leaderboard",color:"green"},billboard:"fixed"}
 
 

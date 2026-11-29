@@ -33,6 +33,8 @@ execute as @e[type=interaction,tag=detective_shop] if data entity @s interaction
 execute as @e[type=interaction,tag=detective_shop] if data entity @s attack run function mm:cycle_shop_filter_toggle
 execute as @e[type=interaction,tag=murderer_shop] if data entity @s interaction run function mm:cycle_shop_filter
 execute as @e[type=interaction,tag=murderer_shop] if data entity @s attack run function mm:cycle_shop_filter_toggle
+execute as @e[type=interaction,tag=jester_shop] if data entity @s interaction run function mm:cycle_shop_filter
+execute as @e[type=interaction,tag=jester_shop] if data entity @s attack run function mm:cycle_shop_filter_toggle
 
 #Game master vote
 execute as @e[type=interaction,tag=gm_button] if data entity @s interaction run function mm:gm/press
