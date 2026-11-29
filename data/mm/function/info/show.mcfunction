@@ -1,0 +1,2 @@
+$execute as @e[type=text_display,tag=info_display] run data modify entity @s text set from storage mm:info pages[$(index)]
+$execute as @e[type=text_display,tag=info_footer] run data merge entity @s {text:{text:"« Left-click  |  Page $(page) / $(total)  |  Right-click »",color:"gray"}}

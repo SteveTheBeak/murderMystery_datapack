@@ -160,9 +160,13 @@ execute unless score HeightCheckCount config matches -2147483648..2147483647 run
 
 execute unless score #global slots_pool matches -2147483648..2147483647 run scoreboard players set #global slots_pool 0
 
+execute unless score InfoPage config matches -2147483648..2147483647 run scoreboard players set InfoPage config 0
+
 function mm:apply_map_coords
 function mm:apply_map_filter
 function mm:apply_role_filter
 function mm:apply_shop_filter
+function mm:info/pages
+function mm:info/refresh
 
 say Murder Mystery datapack initialized

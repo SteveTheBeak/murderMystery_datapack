@@ -47,6 +47,11 @@ Personal stats display
 Leaderboard display
 /summon minecraft:text_display ~ ~ ~ {Rotation:[90f,0f],Tags:["leaderboard_display","leaderboard_left"],text:{text:"leaderboard",color:"green"},billboard:"fixed"}
 
+Info board display
+/summon minecraft:text_display -21.3 -53.5 26.0 {Rotation:[90f,0f],Tags:["info_display"],alignment:"center",line_width:300,default_background:1b,billboard:"fixed",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1f,1f,1f]}}
+/summon minecraft:text_display -21.3 -54.0 26.0 {Rotation:[90f,0f],Tags:["info_footer"],alignment:"center",background:0,brightness:{sky:15,block:15},billboard:"fixed",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.7f,0.7f,0.7f]},line_width:400}
+/summon minecraft:interaction -20.0 -54.5 26.0 {Tags:["info_board"],width:3.0,height:1.0,response:true}
+
 
 Debug:
 /scoreboard players set DebugMode config [0 or 1]

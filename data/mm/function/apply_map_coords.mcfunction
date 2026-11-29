@@ -36,9 +36,9 @@ execute if score MapSelectIndex config matches 4 run scoreboard players set MapM
 execute if score MapSelectIndex config matches 4 run scoreboard players set MapMinHeight config 1
 
 #Backrooms
-execute if score MapSelectIndex config matches 5 run scoreboard players set MapCenterX config 306
-execute if score MapSelectIndex config matches 5 run scoreboard players set MapCenterZ config -255
-execute if score MapSelectIndex config matches 5 run scoreboard players set MapRadius config 115
+execute if score MapSelectIndex config matches 5 run scoreboard players set MapCenterX config 282
+execute if score MapSelectIndex config matches 5 run scoreboard players set MapCenterZ config -210
+execute if score MapSelectIndex config matches 5 run scoreboard players set MapRadius config 35
 execute if score MapSelectIndex config matches 5 run scoreboard players set MapMaxHeight config -54
 execute if score MapSelectIndex config matches 5 run scoreboard players set MapMinHeight config -56
 
