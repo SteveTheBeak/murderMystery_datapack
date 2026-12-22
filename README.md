@@ -58,6 +58,11 @@ Backrooms rifts (multiple doors)
 this example moves the block entity towards negative z direction by 0.05 blocks from the block you stand on
 /execute align xyz positioned ~ ~ ~ run summon minecraft:block_display ~ ~ ~-0.05 {block_state:{id:"minecraft:stripped_bamboo_block"},Tags:["backrooms_rift",door1]}
 
+level run door:
+/execute align xyz run summon minecraft:block_display ~ ~ ~ {block_state:{id:"minecraft:dark_oak_door",properties:{half:"lower"}},Tags:["run_door0"]}
+/execute align xyz run summon minecraft:block_display ~ ~1 ~ {block_state:{id:"minecraft:dark_oak_door",properties:{half:"upper"}},Tags:["run_door0"]}
+/summon minecraft:interaction ~ ~ ~ {Tags:["run_door_interaction0"],width:1.0,height:2.0}
+
 Debug:
 /scoreboard players set DebugMode config [0 or 1]
 

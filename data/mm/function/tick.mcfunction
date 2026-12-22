@@ -46,6 +46,21 @@ execute as @a if score @s mm_disc_cd matches ..0 if entity @s[x=-421,y=9,z=683,d
 execute as @a if score @s mm_disc_cd matches ..0 if entity @s[x=-421,y=9,z=683,distance=..64] run playsound minecraft:music_disc.mellohi record @s -421 9 683 4 1
 execute as @a if score @s mm_disc_cd matches ..0 if entity @s[x=-421,y=9,z=683,distance=..64] run scoreboard players set @s mm_disc_cd 1920
 
+#Backrooms logic
+#BACKROOMS RIFTS | walk-rift detection + entrant processing
+execute if score MapSelectIndex config matches 5 if score PvpTimer pvptimer matches 0.. run function mm:backrooms/backrooms_tick
+
+function mm:backrooms/level_run_press
+execute if score #door0 timer matches 212.. as @e[type=block_display,tag=run_door0] at @s run rotate @s ~-9 ~
+execute if score #door0 timer matches 142..151 as @e[type=block_display,tag=run_door0] at @s run rotate @s ~9 ~
+#Start sliding player forward
+execute if score #door0 timer matches 216 as @a[tag=door0_clicked] run tp @s 291.5 -56 -165.5
+execute if score #door0 timer matches 216 as @a[tag=door0_clicked] run effect give @s minecraft:slowness 13 255 true
+execute if score #door0 timer matches 1..216 as @a[tag=door0_clicked] at @s run tp @s ~ ~ ~0.05
+#Ensure they make it to the end
+execute if score #door0 timer matches 1 as @a[tag=door0_clicked] at @s run tp @s 291 -56 -155
+execute if score #door0 timer matches 1.. run scoreboard players remove #door0 timer 1
+
 #Run function to clear totem display after used
 function mm:shop/clear_extralife_display
 

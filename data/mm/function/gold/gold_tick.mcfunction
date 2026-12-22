@@ -1,3 +1,7 @@
+#Release the armor stand once its gold has been collected, so it's eligible again
+execute if score GoldTimer gold matches 0 run kill @e[type=item_frame,tag=mm_gold_frame,nbt=!{Item:{}}]
+execute if score GoldTimer gold matches 0 as @e[tag=gold_active] at @s unless entity @e[type=item_frame,tag=mm_gold_frame,distance=..1] run tag @s remove gold_active
+
 execute if score GoldTimer gold matches 1.. run scoreboard players remove GoldTimer gold 1
 execute if score GoldTimer gold matches 0 run function mm:gold/spawn
 
@@ -20,7 +24,3 @@ execute if score MapSelectIndex config matches 6 if score GoldTimer gold matches
 execute if score MapSelectIndex config matches 7 if score GoldTimer gold matches 0 store result score GoldTimer gold run random value 20..60
 #Cathedral - Drop gold every 1-3 seconds
 execute if score MapSelectIndex config matches 8 if score GoldTimer gold matches 0 store result score GoldTimer gold run random value 20..60
-
-
-#Release the armor stand once its gold has been collected, so it's eligible again
-execute unless entity @e[tag=mm_gold] run tag @e[tag=gold_active] remove gold_active

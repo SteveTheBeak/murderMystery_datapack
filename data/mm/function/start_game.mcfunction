@@ -17,7 +17,7 @@ execute if score MapSelectIndex config matches 1 run time set minecraft:noon
 execute if score MapSelectIndex config matches 2 run time set minecraft:noon
 execute if score MapSelectIndex config matches 3 run time set minecraft:noon
 execute if score MapSelectIndex config matches 4 run time set minecraft:noon
-execute if score MapSelectIndex config matches 5 run time set minecraft:midnight
+execute if score MapSelectIndex config matches 5 run time set minecraft:noon
 execute if score MapSelectIndex config matches 6 run time set minecraft:noon
 execute if score MapSelectIndex config matches 7 run time set minecraft:midnight
 execute if score MapSelectIndex config matches 8 run time set minecraft:midnight

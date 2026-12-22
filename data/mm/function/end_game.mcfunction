@@ -3,7 +3,7 @@ execute as @a at @s run function mm:stats/lb_player
 function mm:stats/lb_render
 
 gamemode adventure @a
-tp @a -44.0 -57.5 26.0 facing -44.0 -57.5 24.0
+tp @a -20.3 -61 26 90 0
 
 effect clear @a
 
@@ -43,10 +43,22 @@ kill @e[type=item,tag=mm_gold]
 tag @e[tag=gold_active] remove gold_active
 
 tag @a remove mm_dead
+
+tag @a remove mm_entered_1
+tag @a remove mm_entered_37
+tag @a remove door0_clicked
+function mm:backrooms/close_all
+
 tag @a remove mm_compass_given
 tag @a remove mm_spec_blocked
 tag @a remove mshowera
 tag @a remove mshower_spawned
+
+tag @a remove mm_was_jester
+tag @a remove mm_was_murderer
+tag @a remove mm_was_detective
+tag @a remove mm_was_innocent
+
 scoreboard players set @a EnforceTimer 0
 scoreboard players set @a SpectatorEffects 0
 

@@ -19,6 +19,8 @@ scoreboard objectives add HurtCheck dummy
 scoreboard objectives add mapFilter dummy
 scoreboard objectives add roleFilter dummy
 scoreboard objectives add ShopIndex dummy
+scoreboard objectives add Level dummy
+scoreboard objectives add rift dummy
 
 scoreboard objectives add Move minecraft.custom:minecraft.walk_one_cm
 scoreboard objectives add Sprint minecraft.custom:minecraft.sprint_one_cm
@@ -126,6 +128,8 @@ execute unless score MapsOff config matches -2147483648..2147483647 run scoreboa
 execute unless score MapWasRandom config matches -2147483648..2147483647 run scoreboard players set MapWasRandom config 0
 
 execute unless score GmActive config matches -2147483648..2147483647 run scoreboard players set GmActive config 0
+execute unless score OpenRift config matches -2147483648..2147483647 run scoreboard players set OpenRift config -1
+execute unless score RiftGrace config matches -2147483648..2147483647 run scoreboard players set RiftGrace config 0
 execute unless score GmVoteTimer config matches -2147483648..2147483647 run scoreboard players set GmVoteTimer config 0
 execute unless score GmCooldown config matches -2147483648..2147483647 run scoreboard players set GmCooldown config 0
 

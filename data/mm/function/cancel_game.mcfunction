@@ -6,6 +6,10 @@ execute if score MapWasRandom config matches 1 run function mm:apply_map_select_
 
 scoreboard players set Countdown timer -1
 scoreboard players set PvpTimer pvptimer -1
+
+function mm:backrooms/close_all
+tag @a remove mm_entered_1
+tag @a remove mm_entered_37
 team empty murderer
 team empty detective
 team empty innocent

@@ -14,6 +14,10 @@ kill @e[type=arrow]
 execute run scoreboard players operation PvpTimer pvptimer = TimerLength config
 execute run scoreboard players operation PvpTimer pvptimer *= Const1200 const
 
+#Backrooms rift rotation reset | before spread + height check, so Level is reset to 0 first;
+#otherwise check_player_height's fallback could send a player to the previous game's level centre
+execute if score MapSelectIndex config matches 5 run function mm:backrooms/init_game
+
 #TELEPORT
 execute store result storage mm:temp x int 1 run scoreboard players get MapCenterX config
 execute store result storage mm:temp z int 1 run scoreboard players get MapCenterZ config

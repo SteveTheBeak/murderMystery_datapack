@@ -29,9 +29,13 @@ execute if score @s temp < MapMinHeight config if score MapSelectIndex config ma
 execute if score @s temp < MapMinHeight config if score MapSelectIndex config matches 4 if score @s retries matches 6.. run tp @s -387 5 513
 execute if score @s temp < MapMinHeight config if score MapSelectIndex config matches 4 if score @s retries matches 6.. run scoreboard players set @s retries 0
 
-#If map is backrooms
-execute if score @s temp < MapMinHeight config if score MapSelectIndex config matches 5 if score @s retries matches 6.. run tp @s 306 -56 -255
-execute if score @s temp < MapMinHeight config if score MapSelectIndex config matches 5 if score @s retries matches 6.. run scoreboard players set @s retries 0
+#If map is backrooms (fallback spot depends on which level they are in)
+execute if score @s temp < MapMinHeight config if score MapSelectIndex config matches 5 if score @s Level matches 0 if score @s retries matches 6.. run tp @s 306 -56 -255
+execute if score @s temp < MapMinHeight config if score MapSelectIndex config matches 5 if score @s Level matches 0 if score @s retries matches 6.. run scoreboard players set @s retries 0
+execute if score @s temp < MapMinHeight config if score MapSelectIndex config matches 5 if score @s Level matches 1 if score @s retries matches 6.. run tp @s 252 -56 -312
+execute if score @s temp < MapMinHeight config if score MapSelectIndex config matches 5 if score @s Level matches 1 if score @s retries matches 6.. run scoreboard players set @s retries 0
+execute if score @s temp < MapMinHeight config if score MapSelectIndex config matches 5 if score @s Level matches 37 if score @s retries matches 6.. run tp @s 388 -56 -302
+execute if score @s temp < MapMinHeight config if score MapSelectIndex config matches 5 if score @s Level matches 37 if score @s retries matches 6.. run scoreboard players set @s retries 0
 
 #If map is underwater base
 execute if score @s temp < MapMinHeight config if score MapSelectIndex config matches 6 if score @s retries matches 6.. run tp @s -348 -57 157
