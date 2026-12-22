@@ -61,6 +61,10 @@ function mm:shop/decoy_tick
 #Enable fly_tick function
 function mm:throw_sword/fly_tick
 
+#Game info button
+scoreboard players enable @a GameInfo
+execute as @a[scores={GameInfo=1..}] run function mm:show_game_info
+
 #Particles on spectators hit by the sword
 execute as @a[scores={SpectatorEffects=1..},gamemode=spectator] at @s run particle cloud ^ ^ ^-0.5 0 -0.5 0 0 5 force
 scoreboard players remove @a[scores={SpectatorEffects=1..}] SpectatorEffects 1

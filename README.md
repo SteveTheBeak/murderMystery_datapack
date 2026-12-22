@@ -53,6 +53,11 @@ Info board display
 /summon minecraft:interaction -20.0 -54.5 26.0 {Tags:["info_board"],width:3.0,height:1.0,response:true}
 
 
+Block entities:
+Backrooms rifts (multiple doors)
+this example moves the block entity towards negative z direction by 0.05 blocks from the block you stand on
+/execute align xyz positioned ~ ~ ~ run summon minecraft:block_display ~ ~ ~-0.05 {block_state:{id:"minecraft:stripped_bamboo_block"},Tags:["backrooms_rift",door1]}
+
 Debug:
 /scoreboard players set DebugMode config [0 or 1]
 

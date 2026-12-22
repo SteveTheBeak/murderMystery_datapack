@@ -61,6 +61,7 @@ scoreboard objectives add FreezeTimer dummy
 scoreboard objectives add DecoyTimer dummy
 scoreboard objectives add slots_pool dummy
 scoreboard objectives add SpectatorEffects dummy
+scoreboard objectives add GameInfo trigger
 
 scoreboard objectives add Left minecraft.custom:minecraft.leave_game
 

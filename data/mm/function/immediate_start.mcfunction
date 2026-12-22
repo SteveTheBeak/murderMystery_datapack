@@ -44,7 +44,7 @@ execute run function mm:in_game
 execute run tellraw @a[team=murderer] [{"text":"Murderers: ","color":"red"},{"selector":"@a[tag=mm_was_murderer]","color":"red"}]
 
 #Display extra info text
-#execute run tellraw @a [{"text":"Game Info","color":"green","hover_event":{"action":"show_text","value":""}}]
+tellraw @a {"text":"[Click here for game info]","color":"green","bold":true,"click_event":{"action":"run_command","command":"/trigger GameInfo"},"hover_event":{"action":"show_text","value":{"text":"Map, time limit, murderers and roles","color":"gray"}}}
 
 #Reset museum side quest
 execute if score MapSelectIndex config matches 4 run fill -431 6 554 -436 10 554 minecraft:light_gray_stained_glass_pane
