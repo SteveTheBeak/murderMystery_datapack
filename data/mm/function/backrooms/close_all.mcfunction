@@ -24,5 +24,7 @@ fill 328 -56 -313 328 -54 -312 minecraft:quartz_bricks
 #Rift 9 doorway
 fill 327 -56 -275 327 -54 -274 minecraft:white_concrete
 fill 328 -56 -275 328 -54 -274 minecraft:quartz_bricks
+#Rift 10 (wall)
+fill 211 -51 -313 211 -51 -313 minecraft:redstone_block
 
 scoreboard players reset * rift

@@ -10,6 +10,9 @@ kill @e[tag=mm_detective_pickup]
 kill @e[tag=mm_decoy]
 kill @e[type=arrow]
 
+scoreboard players set #timer mm_music 0
+stopsound @a record
+
 #TIMER SETUP
 execute run scoreboard players operation PvpTimer pvptimer = TimerLength config
 execute run scoreboard players operation PvpTimer pvptimer *= Const1200 const

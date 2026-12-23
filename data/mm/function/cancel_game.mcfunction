@@ -24,4 +24,8 @@ kill @e[type=item_frame,tag=mm_gold_frame]
 kill @e[type=item,tag=mm_gold]
 tag @e[tag=gold_active] remove gold_active
 
+stopsound @a record
+scoreboard players set #song mm_music 0
+scoreboard players set #timer mm_music 2
+
 execute as @e[type=text_display,tag=start_button_display,limit=1] run data merge entity @s {text:{text:"START GAME",color:"green",bold:true}}

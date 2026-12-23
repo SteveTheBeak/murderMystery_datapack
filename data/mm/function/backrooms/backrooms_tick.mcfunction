@@ -13,6 +13,7 @@ execute if score r6 rift matches 1 run fill 281 -56 -348 281 -54 -348 air
 execute if score r7 rift matches 1 run fill 208 -56 -269 208 -54 -269 air
 execute if score r8 rift matches 1 run fill 327 -56 -313 328 -54 -312 air
 execute if score r9 rift matches 1 run fill 327 -56 -275 328 -54 -274 air
+execute if score r10 rift matches 1 run fill 211 -51 -313 211 -51 -313 air
 
 execute if score r0 rift matches 1.. run scoreboard players remove r0 rift 1
 execute if score r1 rift matches 1.. run scoreboard players remove r1 rift 1

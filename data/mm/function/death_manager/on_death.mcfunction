@@ -10,7 +10,6 @@ title @s[tag=!mm_jester_shot] title {"text":"💀","color":"red"}
 
 scoreboard players set @s deaths 0
 
-
 execute store result storage mm:temp x int 1 run scoreboard players get @s LiveX
 execute store result storage mm:temp y int 1 run scoreboard players get @s LiveY
 execute store result storage mm:temp z int 1 run scoreboard players get @s LiveZ

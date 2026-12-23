@@ -196,3 +196,16 @@ cycle_map_filter_toggle.mcfunction
 cycle_map_filter.mcfunction
 
  Wrap: matches 9.. → matches N+1..
+
+
+
+
+ CREDITS: (ADD IN)
+ Music: 'Neon Waves' by Icosphere on #Uppbeat https://uppbeat.io/c/icosphere
+License code: U2L8GKKGCKWTROZY
+
+Music: 'Orbit' by D0d on #Uppbeat https://uppbeat.io/c/d0d
+License code: UBCYHPT4TUETHPZE
+
+Music: 'Technological Revolution' by Pecan Pie on #Uppbeat https://uppbeat.io/c/pecan-pie
+License code: 2IAWRJCXATCPSEPR

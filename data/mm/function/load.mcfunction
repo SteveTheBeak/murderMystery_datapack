@@ -2,6 +2,7 @@
 
 #OBJECTIVE SCOREBOARDS
 scoreboard objectives add timer dummy
+scoreboard objectives add mm_music dummy
 scoreboard objectives add pvptimer dummy
 scoreboard objectives add config dummy
 scoreboard objectives add temp dummy
@@ -173,5 +174,9 @@ function mm:apply_role_filter
 function mm:apply_shop_filter
 function mm:info/pages
 function mm:info/refresh
+
+stopsound @a record
+scoreboard players set #song mm_music 0
+scoreboard players set #timer mm_music 2
 
 say Murder Mystery datapack initialized
