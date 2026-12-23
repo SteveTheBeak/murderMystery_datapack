@@ -2,7 +2,7 @@ execute as @s at @s run execute as @a[distance=17..] at @s run playsound minecra
 
 clear @s
 
-tag @a remove door0_clicked
+tag @a remove door_clicked
 
 gamemode spectator @s
 tellraw @s[tag=!mm_jester_shot] {"text":"You died! You are now a ghost, and can protect innocents by body-blocking a flying sword, but only once.","color":"gray","italic":true}
@@ -28,6 +28,12 @@ function mm:death_manager/tp_to_death with storage mm:temp
 
 #If the detective died, announce it and drop their bow for someone to claim
 execute if entity @s[team=detective] run tellraw @a {"text":"The detective has been killed!","color":"gold","bold":true}
+#If detective dies in level run in the backrooms, teleport the bow out
+execute if entity @s[team=detective] if score MapSelectIndex config matches 5 if score @s Level matches 0 run data merge storage mm:temp {x:266,y:-55,z:-222}
+execute if entity @s[team=detective] if score MapSelectIndex config matches 5 if score @s Level matches 1 run data merge storage mm:temp {x:245,y:-50,z:-297}
+execute if entity @s[team=detective] if score MapSelectIndex config matches 5 if score @s Level matches 37 run data merge storage mm:temp {x:363,y:-42,z:-322}
+#Clean old bows, redundancy
+kill @e[type=item_display,tag=mm_detective_pickup]
 execute if entity @s[team=detective] run function mm:death_manager/drop_detective_bow with storage mm:temp
 
 #If a murderer died, despawn their sword immediately so it can't be picked up

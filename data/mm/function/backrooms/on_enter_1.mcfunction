@@ -6,18 +6,24 @@ data modify storage mm:temp x set value 252
 data modify storage mm:temp z set value -312
 data modify storage mm:temp radius set value 25
 data modify storage mm:temp maxheight set value -54
-data modify storage mm:temp target set value "@a[gamemode=!spectator,tag=!mm_entered_1,tag=!mm_entered_37,tag=!door0_clicked]"
-execute if entity @a[gamemode=!spectator,tag=!mm_entered_1,tag=!mm_entered_37,tag=!door0_clicked] run function mm:spread_players with storage mm:temp
+data modify storage mm:temp target set value "@a[gamemode=!spectator,tag=!mm_entered_1,tag=!mm_entered_37,tag=!door_clicked]"
+execute if entity @a[gamemode=!spectator,tag=!mm_entered_1,tag=!mm_entered_37,tag=!door_clicked] run function mm:spread_players with storage mm:temp
 
 #Height-check the scattered players like immediate_start does: spreadplayers
 #can drop someone below the floor, and check_player_height re-spreads them
 #using the destination x/z/radius/maxheight still in mm:temp storage.
 #Level is set first so its fallback tp uses this level, not the previous one.
 scoreboard players set @a Level 1
-scoreboard players set @a[gamemode=!spectator,tag=!mm_entered_1,tag=!mm_entered_37] retries 0
-execute as @a[gamemode=!spectator,tag=!mm_entered_1,tag=!mm_entered_37] run function mm:check_player_height
+scoreboard players set @a[gamemode=!spectator,tag=!mm_entered_1,tag=!mm_entered_37,tag=!door_clicked] retries 0
+execute as @a[gamemode=!spectator,tag=!mm_entered_1,tag=!mm_entered_37,tag=!door_clicked] run function mm:check_player_height
 
 execute as @a[tag=mm_entered_1,limit=1] run tp @a[gamemode=spectator] @s
+
+#If there is no detective, bow must be on ground and needs to be moved
+execute unless entity @a[team=detective] run data merge storage mm:temp {x:245,y:-50,z:-297}
+#Clean old bows
+kill @e[type=item_display,tag=mm_detective_pickup]
+execute unless entity @a[team=detective] run function mm:death_manager/drop_detective_bow with storage mm:temp
 
 function mm:backrooms/close_all
 execute store result score r6 rift run random value 200..2400

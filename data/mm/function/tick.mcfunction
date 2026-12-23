@@ -60,33 +60,33 @@ function mm:backrooms/level_run_press
 execute if score #door0 timer matches 212.. as @e[type=block_display,tag=run_door0] at @s run rotate @s ~-9 ~
 execute if score #door0 timer matches 142..151 as @e[type=block_display,tag=run_door0] at @s run rotate @s ~9 ~
 #Start sliding player forward
-execute if score #door0 timer matches 216 as @a[tag=door0_clicked] run tp @s 291.5 -56 -165.5
-execute if score #door0 timer matches 216 as @a[tag=door0_clicked] run effect give @s minecraft:slowness 13 255 true
-execute if score #door0 timer matches 1..216 as @a[tag=door0_clicked] at @s run tp @s ~ ~ ~0.05
+execute if score #door0 timer matches 216 as @a[tag=door_clicked] run tp @s 291.5 -56 -165.5
+execute if score #door0 timer matches 216 as @a[tag=door_clicked] run effect give @s minecraft:slowness 13 255 true
+execute if score #door0 timer matches 1..216 as @a[tag=door_clicked] at @s run tp @s ~ ~ ~0.05
 #Ensure they make it to the end
-execute if score #door0 timer matches 1 as @a[tag=door0_clicked] at @s run tp @s 291 -56 -155
+execute if score #door0 timer matches 1 as @a[tag=door_clicked] at @s run tp @s 291 -56 -155
 execute if score #door0 timer matches 1.. run scoreboard players remove #door0 timer 1
 
 #door1 logic
 execute if score #door1 timer matches 212.. as @e[type=block_display,tag=run_door1] at @s run rotate @s ~9 ~
 execute if score #door1 timer matches 142..151 as @e[type=block_display,tag=run_door1] at @s run rotate @s ~-9 ~
 #Start sliding player forward
-execute if score #door1 timer matches 216 as @a[tag=door1_clicked] run tp @s 235.5 -56 -345.5
-execute if score #door1 timer matches 216 as @a[tag=door1_clicked] run effect give @s minecraft:slowness 13 255 true
-execute if score #door1 timer matches 1..216 as @a[tag=door1_clicked] at @s run tp @s ~ ~ ~-0.05
+execute if score #door1 timer matches 216 as @a[tag=door_clicked] run tp @s 235.5 -56 -345.5
+execute if score #door1 timer matches 216 as @a[tag=door_clicked] run effect give @s minecraft:slowness 13 255 true
+execute if score #door1 timer matches 1..216 as @a[tag=door_clicked] at @s run tp @s ~ ~ ~-0.05
 #Ensure they make it to the end
-execute if score #door1 timer matches 1 as @a[tag=door1_clicked] at @s run tp @s 235 -56 -357
+execute if score #door1 timer matches 1 as @a[tag=door_clicked] at @s run tp @s 235 -56 -357
 execute if score #door1 timer matches 1.. run scoreboard players remove #door1 timer 1
 
 #door37 logic
 execute if score #door37 timer matches 212.. as @e[type=block_display,tag=run_door37] at @s run rotate @s ~-9 ~
 execute if score #door37 timer matches 142..151 as @e[type=block_display,tag=run_door37] at @s run rotate @s ~9 ~
 #Start sliding player forward
-execute if score #door37 timer matches 216 as @a[tag=door37_clicked] run tp @s 401.5 -56 -162.5
-execute if score #door37 timer matches 216 as @a[tag=door37_clicked] run effect give @s minecraft:slowness 13 255 true
-execute if score #door37 timer matches 1..216 as @a[tag=door37_clicked] at @s run tp @s ~ ~ ~0.05
+execute if score #door37 timer matches 216 as @a[tag=door_clicked] run tp @s 401.5 -56 -162.5
+execute if score #door37 timer matches 216 as @a[tag=door_clicked] run effect give @s minecraft:slowness 13 255 true
+execute if score #door37 timer matches 1..216 as @a[tag=door_clicked] at @s run tp @s ~ ~ ~0.05
 #Ensure they make it to the end
-execute if score #door37 timer matches 1 as @a[tag=door37_clicked] at @s run tp @s 401 -56 -152
+execute if score #door37 timer matches 1 as @a[tag=door_clicked] at @s run tp @s 401 -56 -152
 execute if score #door37 timer matches 1.. run scoreboard players remove #door37 timer 1
 
 #Run function to clear totem display after used

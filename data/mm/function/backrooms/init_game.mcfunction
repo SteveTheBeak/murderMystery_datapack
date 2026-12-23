@@ -12,7 +12,7 @@
 
 tag @a remove mm_entered_1
 tag @a remove mm_entered_37
-tag @a remove door0_clicked
+tag @a remove door_clicked
 scoreboard players set @a Level 0
 
 function mm:backrooms/close_all
