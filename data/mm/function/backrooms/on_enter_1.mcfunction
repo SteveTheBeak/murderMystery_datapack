@@ -17,6 +17,9 @@ scoreboard players set @a Level 1
 scoreboard players set @a[gamemode=!spectator,tag=!mm_entered_1,tag=!mm_entered_37,tag=!door_clicked] retries 0
 execute as @a[gamemode=!spectator,tag=!mm_entered_1,tag=!mm_entered_37,tag=!door_clicked] run function mm:check_player_height
 
+#Start the timer for changing light level
+scoreboard players set #backrooms_lights timer 3600
+
 execute as @a[tag=mm_entered_1,limit=1] run tp @a[gamemode=spectator] @s
 
 #If there is no detective, bow must be on ground and needs to be moved

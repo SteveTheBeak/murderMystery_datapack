@@ -15,6 +15,10 @@ tag @a remove mm_entered_37
 tag @a remove door_clicked
 scoreboard players set @a Level 0
 
+#Turn on level 1 lights
+scoreboard players reset #backrooms_lights timer
+schedule function mm:backrooms/reset_lights 40t
+
 function mm:backrooms/close_all
 execute store result score r0 rift run random value 200..2400
 execute store result score r1 rift run random value 200..2400

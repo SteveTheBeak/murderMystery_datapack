@@ -21,6 +21,9 @@ execute run scoreboard players operation PvpTimer pvptimer *= Const1200 const
 #otherwise check_player_height's fallback could send a player to the previous game's level centre
 execute if score MapSelectIndex config matches 5 run function mm:backrooms/init_game
 
+#To turn backrooms level 1 lights back on, forceload the chunks
+execute if score MapSelectIndex config matches 5 run forceload add 209 -347 325 -264
+
 #TELEPORT
 execute store result storage mm:temp x int 1 run scoreboard players get MapCenterX config
 execute store result storage mm:temp z int 1 run scoreboard players get MapCenterZ config

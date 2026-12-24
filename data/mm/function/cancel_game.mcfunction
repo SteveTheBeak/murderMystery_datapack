@@ -24,6 +24,9 @@ kill @e[type=item_frame,tag=mm_gold_frame]
 kill @e[type=item,tag=mm_gold]
 tag @e[tag=gold_active] remove gold_active
 
+#Remove forceload from backrooms level 1 lights
+forceload remove 209 -347 325 -264
+
 stopsound @a record
 scoreboard players set #song mm_music 0
 scoreboard players set #timer mm_music 2

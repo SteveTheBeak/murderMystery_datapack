@@ -89,6 +89,13 @@ execute if score #door37 timer matches 1..216 as @a[tag=door_clicked] at @s run 
 execute if score #door37 timer matches 1 as @a[tag=door_clicked] at @s run tp @s 401 -56 -152
 execute if score #door37 timer matches 1.. run scoreboard players remove #door37 timer 1
 
+#Level 1 lights
+execute if score #backrooms_lights timer matches 2700..2705 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_exposed_copper_bulb[lit=true] replace waxed_copper_bulb
+execute if score #backrooms_lights timer matches 1800..1805 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_weathered_copper_bulb[lit=true] replace waxed_exposed_copper_bulb
+execute if score #backrooms_lights timer matches 900..905 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_oxidized_copper_bulb[lit=true] replace waxed_weathered_copper_bulb
+execute if score #backrooms_lights timer matches 1..6 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_oxidized_copper_bulb[lit=false] replace waxed_oxidized_copper_bulb
+execute if score #backrooms_lights timer matches 1.. run scoreboard players remove #backrooms_lights timer 1
+
 #Run function to clear totem display after used
 function mm:shop/clear_extralife_display
 

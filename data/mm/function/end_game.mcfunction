@@ -62,6 +62,9 @@ tag @a remove mm_was_innocent
 scoreboard players set @a EnforceTimer 0
 scoreboard players set @a SpectatorEffects 0
 
+#Remove forceload from backrooms level 1 lights
+forceload remove 209 -347 325 -264
+
 stopsound @a record
 scoreboard players set #song mm_music 0
 scoreboard players set #timer mm_music 2
