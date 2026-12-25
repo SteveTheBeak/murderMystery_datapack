@@ -96,6 +96,14 @@ execute if score #backrooms_lights timer matches 900..905 run fill 209 -52 -347 
 execute if score #backrooms_lights timer matches 1..6 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_oxidized_copper_bulb[lit=false] replace waxed_oxidized_copper_bulb
 execute if score #backrooms_lights timer matches 1.. run scoreboard players remove #backrooms_lights timer 1
 
+#Spawn smilers in level 1
+execute if score #backrooms_lights timer matches 1500 run function mm:backrooms/smiler_spawn
+execute as @e[type=zombie,tag=ai_1] at @s run tp @e[type=mannequin,tag=smiler_1] @s
+execute as @e[type=zombie,tag=ai_2] at @s run tp @e[type=mannequin,tag=smiler_2] @s
+execute as @e[type=zombie,tag=ai_3] at @s run tp @e[type=mannequin,tag=smiler_3] @s
+execute as @e[type=zombie,tag=ai_4] at @s run tp @e[type=mannequin,tag=smiler_4] @s
+execute as @e[type=zombie,tag=ai_5] at @s run tp @e[type=mannequin,tag=smiler_5] @s
+
 #Run function to clear totem display after used
 function mm:shop/clear_extralife_display
 

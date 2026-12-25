@@ -33,6 +33,10 @@ execute if score r5 rift matches 0 as @a[gamemode=!spectator] at @s if entity @e
 execute if score r8 rift matches 0 as @a[gamemode=!spectator] at @s if entity @e[type=armor_stand,tag=mm_walk_8,distance=..1.5] run tag @s add mm_entered_37
 execute if score r9 rift matches 0 as @a[gamemode=!spectator] at @s if entity @e[type=armor_stand,tag=mm_walk_9,distance=..1.5] run tag @s add mm_entered_37
 
-#Process entrants (teleport rifts tag via their chain command blocks)
+#Process entrances (teleport rifts tag via their chain command blocks)
 execute if entity @a[tag=mm_entered_37] run function mm:backrooms/on_enter_37
 execute if entity @a[tag=mm_entered_1] run function mm:backrooms/on_enter_1
+
+execute if score #backrooms mm_music matches 1.. run scoreboard players remove #backrooms mm_music 1
+execute unless score #backrooms mm_music matches 1.. as @a at @s run playsound mm:music.backrooms_backing record @s ~ ~ ~ 0.6
+execute unless score #backrooms mm_music matches 1.. run scoreboard players set #backrooms mm_music 342
