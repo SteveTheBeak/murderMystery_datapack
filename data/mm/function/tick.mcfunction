@@ -15,6 +15,19 @@ execute unless score PvpTimer pvptimer matches 0.. if score #timer mm_music matc
 execute as @a unless score @s joined matches 0..1 run attribute @s minecraft:attack_damage base set 0
 execute as @a unless score @s joined matches 0..1 run scoreboard players set @s joined 1
 
+#Parkour checkpoints
+execute as @a[x=176,y=-52,z=-1255,dx=0,dy=0,dz=0] unless score @s ParkourCP matches 0 run function mm:parkour/checkpoint {cp:0}
+execute as @a[x=243,y=1,z=-1242,dx=0,dy=0,dz=0] unless score @s ParkourCP matches 1 run function mm:parkour/checkpoint {cp:1}
+execute as @a[x=166,y=38,z=-1251,dx=0,dy=0,dz=0] unless score @s ParkourCP matches 2 run function mm:parkour/checkpoint {cp:2}
+execute as @a[x=245,y=69,z=-1239,dx=0,dy=0,dz=0] unless score @s ParkourCP matches 3 run function mm:parkour/checkpoint {cp:3}
+execute as @a[x=179,y=117,z=-1223,dx=0,dy=0,dz=0] unless score @s ParkourCP matches 4 run function mm:parkour/checkpoint {cp:4}
+execute as @a[x=256,y=167,z=-1264,dx=0,dy=0,dz=0] unless score @s ParkourCP matches 5 run function mm:parkour/checkpoint {cp:5}
+execute as @a[x=241,y=212,z=-1216,dx=0,dy=0,dz=0] unless score @s ParkourCP matches 6 run function mm:parkour/checkpoint {cp:6}
+execute as @a[x=204,y=267,z=-1254,dx=0,dy=0,dz=0] unless score @s ParkourCP matches 7 run function mm:parkour/checkpoint {cp:7}
+
+#Ensure players don't fall through the void during parkour
+execute as @a[tag=in_parkour] at @s positioned ~ -75 ~ if entity @s[dy=10] run function mm:parkour/reset
+
 #GAME START COUNTDOWN
 execute if score Countdown timer matches 1.. run scoreboard players remove Countdown timer 1
 execute if score Countdown timer matches 100 run title @a title {"text":"5","color":"yellow","bold":true}
@@ -153,6 +166,14 @@ execute as @e[type=item,nbt={Item:{id:"minecraft:trial_key"}}] run tag @s add ke
 execute as @e[type=item,nbt={Item:{id:"minecraft:ominous_trial_key"}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{id:"minecraft:rotten_flesh"}}] run tag @s add keep
 execute as @e[type=item,nbt={Item:{id:"minecraft:pumpkin_seeds"}}] run tag @s add keep
+#Tag parkour items for same reason
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_reset:1b}}}}] run tag @s add keep
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_restart:1b}}}}] run tag @s add keep
+#Shooting range
+function mm:shooting_range/tick
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_throw:1b}}}}] run tag @s add keep
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_bow:1b}}}}] run tag @s add keep
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_arrow:1b}}}}] run tag @s add keep
 
 #Regive purchased shop items that got hotkey-swapped with the murderer's sword or detective's bow/arrow
 function mm:shop/stop_swap

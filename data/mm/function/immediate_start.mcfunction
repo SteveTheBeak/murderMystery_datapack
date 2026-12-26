@@ -10,6 +10,9 @@ kill @e[tag=mm_detective_pickup]
 kill @e[tag=mm_decoy]
 kill @e[type=arrow]
 
+tag @a remove range_swordsman
+tag @a remove range_archer
+
 scoreboard players set #timer mm_music 0
 stopsound @a record
 

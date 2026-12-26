@@ -50,6 +50,7 @@ tag @a remove mm_dead
 tag @a remove mm_entered_1
 tag @a remove mm_entered_37
 tag @a remove door_clicked
+tag @a remove has_smiler
 function mm:backrooms/close_all
 
 tag @a remove mm_compass_given

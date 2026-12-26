@@ -1,0 +1,1 @@
+{"criteria":{"req":{"trigger":"minecraft:using_item","conditions":{"item":{"predicates":{"minecraft:custom_data":{"mm_range_throw":true}}}}}},"rewards":{"function":"mm:shooting_range/throw"}}

@@ -1,0 +1,1 @@
+{"criteria":{"req":{"trigger":"minecraft:using_item","conditions":{"item":{"predicates":{"minecraft:custom_data":{"mm_parkour_restart":true}}}}}},"rewards":{"function":"mm:parkour/restart"}}

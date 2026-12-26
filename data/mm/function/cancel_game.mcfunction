@@ -26,6 +26,7 @@ tag @e[tag=gold_active] remove gold_active
 
 kill @e[type=mannequin,tag=preset_smiler]
 kill @e[type=zombie,tag=smilerAI]
+tag @a remove has_smiler
 
 #Remove forceload from backrooms level 1 lights
 forceload remove 209 -347 325 -264
