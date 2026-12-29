@@ -31,6 +31,7 @@ team empty murderer
 team empty detective
 team empty innocent
 team empty jester
+team empty mutant
 
 clear @a
 kill @e[tag=dead_body]
@@ -58,10 +59,11 @@ tag @a remove mm_spec_blocked
 tag @a remove mshowera
 tag @a remove mshower_spawned
 
-tag @a remove mm_was_jester
 tag @a remove mm_was_murderer
 tag @a remove mm_was_detective
 tag @a remove mm_was_innocent
+tag @a remove mm_was_jester
+tag @a remove mm_was_mutant
 
 scoreboard players set @a EnforceTimer 0
 scoreboard players set @a SpectatorEffects 0

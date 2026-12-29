@@ -12,6 +12,8 @@ data modify storage mm:lb who.obj set value "WinsInnocent"
 function mm:stats/lb_update with storage mm:lb who
 data modify storage mm:lb who.obj set value "WinsJester"
 function mm:stats/lb_update with storage mm:lb who
+data modify storage mm:lb who.obj set value "WinsMutant"
+function mm:stats/lb_update with storage mm:lb who
 data modify storage mm:lb who.obj set value "WinsTotal"
 function mm:stats/lb_update with storage mm:lb who
 data modify storage mm:lb who.obj set value "GoldTotal"

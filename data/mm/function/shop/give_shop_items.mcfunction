@@ -44,3 +44,8 @@ execute if entity @s[team=jester] if score shop_jester_swap config matches 0 run
 
 execute if entity @s[team=jester] if score shop_jester_frenzy config matches 1 run item replace entity @s inventory.15 with minecraft:arrow[minecraft:custom_data={mm_shop_item:1b},minecraft:custom_name={"text":"Detective rapid-rires arrows for 2 seconds","color":"aqua","italic":false},minecraft:lore=[{"text":"20 Gold","color":"gold","italic":false}]]
 execute if entity @s[team=jester] if score shop_jester_frenzy config matches 0 run item replace entity @s inventory.15 with minecraft:gray_stained_glass_pane[minecraft:custom_data={mm_shop_item:1b},minecraft:custom_name={"text":"Item Disabled","color":"gray","italic":true}]
+
+#Mutant items
+execute if entity @s[team=mutant] run item replace entity @s inventory.11 with minecraft:gray_stained_glass_pane[minecraft:custom_data={mm_shop_item:1b},minecraft:custom_name={"text":"Coming soon","color":"gray","italic":true}]
+execute if entity @s[team=mutant] run item replace entity @s inventory.14 with minecraft:gray_stained_glass_pane[minecraft:custom_data={mm_shop_item:1b},minecraft:custom_name={"text":"Coming soon","color":"gray","italic":true}]
+execute if entity @s[team=mutant] run item replace entity @s inventory.15 with minecraft:gray_stained_glass_pane[minecraft:custom_data={mm_shop_item:1b},minecraft:custom_name={"text":"Coming soon","color":"gray","italic":true}]

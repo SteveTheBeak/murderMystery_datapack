@@ -37,3 +37,7 @@ execute if score Jester ShopIndex matches 2 if score shop_jester_frenzy config m
 execute if score Jester ShopIndex matches 2 unless score shop_jester_frenzy config matches 1 as @e[type=text_display,tag=jester_shop_display,limit=1] run data merge entity @s {text:{text:"Jester: ",color:"light_purple",bold:false,extra:[{text:"Frenzy",color:"red"}]}}
 execute if score Jester ShopIndex matches 3 if score shop_jester_swap config matches 1 as @e[type=text_display,tag=jester_shop_display,limit=1] run data merge entity @s {text:{text:"Jester: ",color:"light_purple",bold:false,extra:[{text:"Swap",color:"green"}]}}
 execute if score Jester ShopIndex matches 3 unless score shop_jester_swap config matches 1 as @e[type=text_display,tag=jester_shop_display,limit=1] run data merge entity @s {text:{text:"Jester: ",color:"light_purple",bold:false,extra:[{text:"Swap",color:"red"}]}}
+
+#Mutant
+execute if score shop_invisibility config matches 1 as @e[type=text_display,tag=mutant_shop_display,limit=1] run data merge entity @s {text:{text:"Mutant: ",color:"dark_green",bold:false,extra:[{text:"Invisibility",color:"green"}]}}
+execute unless score shop_invisibility config matches 1 as @e[type=text_display,tag=mutant_shop_display,limit=1] run data merge entity @s {text:{text:"Mutant: ",color:"dark_green",bold:false,extra:[{text:"Invisibility",color:"red"}]}}

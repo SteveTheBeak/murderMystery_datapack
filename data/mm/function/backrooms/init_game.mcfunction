@@ -25,6 +25,7 @@ execute store result score r1 rift run random value 200..2400
 execute store result score r2 rift run random value 200..2400
 execute store result score r3 rift run random value 200..2400
 execute store result score r4 rift run random value 200..2400
-execute store result score r5 rift run random value 200..2400
+#Directly to lvel 37
+execute store result score r5 rift run random value 3600..6000
 
 scoreboard players set #backrooms mm_music 0

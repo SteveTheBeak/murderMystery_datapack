@@ -35,6 +35,8 @@ execute as @e[type=interaction,tag=murderer_shop] if data entity @s interaction 
 execute as @e[type=interaction,tag=murderer_shop] if data entity @s attack run function mm:cycle_shop_filter_toggle
 execute as @e[type=interaction,tag=jester_shop] if data entity @s interaction run function mm:cycle_shop_filter
 execute as @e[type=interaction,tag=jester_shop] if data entity @s attack run function mm:cycle_shop_filter_toggle
+execute as @e[type=interaction,tag=mutant_shop] if data entity @s interaction run function mm:cycle_shop_filter
+execute as @e[type=interaction,tag=mutant_shop] if data entity @s attack run function mm:cycle_shop_filter_toggle
 
 #INFO BOARD
 execute as @e[type=interaction,tag=info_board] if data entity @s interaction run function mm:info/next_page

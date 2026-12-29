@@ -23,3 +23,7 @@ tellraw @s [{"text":"Murderers: ","color":"yellow"},{"score":{"name":"MurdererCo
 #Jester
 execute unless score Jester roleFilter matches 1 run tellraw @s [{"text":"Jester: ","color":"yellow"},{"text":"enabled","color":"green"}]
 execute if score Jester roleFilter matches 1 run tellraw @s [{"text":"Jester: ","color":"yellow"},{"text":"disabled","color":"red"}]
+
+#Mutant
+execute unless score Mutant roleFilter matches 1 run tellraw @s [{"text":"Mutant: ","color":"yellow"},{"text":"enabled","color":"green"}]
+execute if score Mutant roleFilter matches 1 run tellraw @s [{"text":"Mutant: ","color":"yellow"},{"text":"disabled","color":"red"}]

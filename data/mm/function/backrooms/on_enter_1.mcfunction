@@ -29,10 +29,10 @@ kill @e[type=item_display,tag=mm_detective_pickup]
 execute unless entity @a[team=detective] run function mm:death_manager/drop_detective_bow with storage mm:temp
 
 function mm:backrooms/close_all
-execute store result score r6 rift run random value 200..2400
-execute store result score r7 rift run random value 200..2400
-execute store result score r8 rift run random value 200..2400
-execute store result score r9 rift run random value 200..2400
-execute store result score r10 rift run random value 200..2400
+execute store result score r6 rift run random value 2100..2400
+execute store result score r7 rift run random value 2100..2400
+execute store result score r8 rift run random value 2100..2400
+execute store result score r9 rift run random value 2100..2400
+execute store result score r10 rift run random value 2100..2400
 
 tag @a remove mm_entered_1

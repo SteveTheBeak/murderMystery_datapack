@@ -25,10 +25,6 @@ scoreboard objectives add rift dummy
 scoreboard objectives add ParkourCP dummy
 scoreboard objectives add RangeId dummy
 
-scoreboard objectives add Move minecraft.custom:minecraft.walk_one_cm
-scoreboard objectives add Sprint minecraft.custom:minecraft.sprint_one_cm
-scoreboard objectives add Crouch minecraft.custom:minecraft.crouch_one_cm
-
 scoreboard objectives add TotemUsed minecraft.used:minecraft.totem_of_undying
 
 scoreboard objectives add deaths deathCount
@@ -48,6 +44,7 @@ scoreboard objectives add WinsMurderer dummy
 scoreboard objectives add WinsDetective dummy
 scoreboard objectives add WinsInnocent dummy
 scoreboard objectives add WinsJester dummy
+scoreboard objectives add WinsMutant dummy
 scoreboard objectives add WinsTotal dummy
 scoreboard objectives add GoldTotal dummy
 scoreboard objectives add lbtmp dummy
@@ -101,16 +98,19 @@ team add murderer Murderer
 team add detective Detective
 team add innocent Innocent
 team add jester Jester
+team add mutant Mutant
 
 #team modify murderer color red
 #team modify detective color blue
 #team modify innocent color green
 #team modify jester color light_purple
+#team modify mutant color dark_green
 
 team modify murderer color reset
 team modify detective color reset
 team modify innocent color reset
 team modify jester color reset
+team modify mutant color reset
 
 team modify murderer friendlyFire false
 team modify detective friendlyFire false
@@ -119,6 +119,7 @@ team modify murderer nametagVisibility never
 team modify detective nametagVisibility never
 team modify innocent nametagVisibility never
 team modify jester nametagVisibility never
+team modify mutant nametagVisibility never
 
 
 #PLAYER ATTRIBUTES

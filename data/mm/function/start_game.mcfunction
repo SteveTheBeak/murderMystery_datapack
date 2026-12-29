@@ -30,6 +30,7 @@ team empty murderer
 team empty detective
 team empty innocent
 team empty jester
+team empty mutant
 
 scoreboard players set Countdown timer 101
 

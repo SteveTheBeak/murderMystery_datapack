@@ -28,6 +28,9 @@ execute as @a[x=204,y=267,z=-1254,dx=0,dy=0,dz=0] unless score @s ParkourCP matc
 #Ensure players don't fall through the void during parkour
 execute as @a[tag=in_parkour] at @s positioned ~ -75 ~ if entity @s[dy=10] run function mm:parkour/reset
 
+#Check for parkour items
+execute as @a if items entity @s hotbar.5 *[minecraft:custom_data={mm_parkour_reset:1b}] if items entity @s hotbar.3 *[minecraft:custom_data={mm_parkour_restart:1b}] run function mm:parkour/give_items
+
 #GAME START COUNTDOWN
 execute if score Countdown timer matches 1.. run scoreboard players remove Countdown timer 1
 execute if score Countdown timer matches 100 run title @a title {"text":"5","color":"yellow","bold":true}
@@ -75,6 +78,7 @@ execute if score #door0 timer matches 142..151 as @e[type=block_display,tag=run_
 #Start sliding player forward
 execute if score #door0 timer matches 216 as @a[tag=door_clicked] run tp @s 291.5 -56 -165.5
 execute if score #door0 timer matches 216 as @a[tag=door_clicked] run effect give @s minecraft:slowness 13 255 true
+execute if score #door0 timer matches 216 as @a[tag=door_clicked] run effect give @s minecraft:resistance 13 255 true
 execute if score #door0 timer matches 1..216 as @a[tag=door_clicked] at @s run tp @s ~ ~ ~0.05
 #Ensure they make it to the end
 execute if score #door0 timer matches 1 as @a[tag=door_clicked] at @s run tp @s 291 -56 -155
@@ -86,6 +90,7 @@ execute if score #door1 timer matches 142..151 as @e[type=block_display,tag=run_
 #Start sliding player forward
 execute if score #door1 timer matches 216 as @a[tag=door_clicked] run tp @s 235.5 -56 -345.5
 execute if score #door1 timer matches 216 as @a[tag=door_clicked] run effect give @s minecraft:slowness 13 255 true
+execute if score #door1 timer matches 216 as @a[tag=door_clicked] run effect give @s minecraft:resistance 13 255 true
 execute if score #door1 timer matches 1..216 as @a[tag=door_clicked] at @s run tp @s ~ ~ ~-0.05
 #Ensure they make it to the end
 execute if score #door1 timer matches 1 as @a[tag=door_clicked] at @s run tp @s 235 -56 -357
@@ -97,20 +102,21 @@ execute if score #door37 timer matches 142..151 as @e[type=block_display,tag=run
 #Start sliding player forward
 execute if score #door37 timer matches 216 as @a[tag=door_clicked] run tp @s 401.5 -56 -162.5
 execute if score #door37 timer matches 216 as @a[tag=door_clicked] run effect give @s minecraft:slowness 13 255 true
+execute if score #door37 timer matches 216 as @a[tag=door_clicked] run effect give @s minecraft:resistance 13 255 true
 execute if score #door37 timer matches 1..216 as @a[tag=door_clicked] at @s run tp @s ~ ~ ~0.05
 #Ensure they make it to the end
 execute if score #door37 timer matches 1 as @a[tag=door_clicked] at @s run tp @s 401 -56 -152
 execute if score #door37 timer matches 1.. run scoreboard players remove #door37 timer 1
 
 #Level 1 lights
-execute if score #backrooms_lights timer matches 2700..2705 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_exposed_copper_bulb[lit=true] replace waxed_copper_bulb
-execute if score #backrooms_lights timer matches 1800..1805 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_weathered_copper_bulb[lit=true] replace waxed_exposed_copper_bulb
-execute if score #backrooms_lights timer matches 900..905 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_oxidized_copper_bulb[lit=true] replace waxed_weathered_copper_bulb
-execute if score #backrooms_lights timer matches 1..6 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_oxidized_copper_bulb[lit=false] replace waxed_oxidized_copper_bulb
+execute if score #backrooms_lights timer matches 2700 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_exposed_copper_bulb[lit=true] replace waxed_copper_bulb
+execute if score #backrooms_lights timer matches 1800 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_weathered_copper_bulb[lit=true] replace waxed_exposed_copper_bulb
+execute if score #backrooms_lights timer matches 900 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_oxidized_copper_bulb[lit=true] replace waxed_weathered_copper_bulb
+execute if score #backrooms_lights timer matches 2 run fill 209 -52 -347 325 -52 -264 minecraft:waxed_oxidized_copper_bulb[lit=false] replace waxed_oxidized_copper_bulb
 execute if score #backrooms_lights timer matches 1.. run scoreboard players remove #backrooms_lights timer 1
 
 #Spawn smilers in level 1
-execute if score #backrooms_lights timer matches 1500 run function mm:backrooms/smiler_spawn
+execute if score #backrooms_lights timer matches 1800 run function mm:backrooms/smiler_spawn
 execute as @e[type=zombie,tag=ai_1] at @s run tp @e[type=mannequin,tag=smiler_1] @s
 execute as @e[type=zombie,tag=ai_2] at @s run tp @e[type=mannequin,tag=smiler_2] @s
 execute as @e[type=zombie,tag=ai_3] at @s run tp @e[type=mannequin,tag=smiler_3] @s
@@ -242,16 +248,14 @@ execute as @a if score @s TempCalc matches 1.. run scoreboard players operation 
 execute as @a if score @s TempCalc matches 1.. run clear @s minecraft:gold_ingot[minecraft:custom_data={mm_gold:1b}]
 execute as @a if score @s TempCalc matches 1.. run scoreboard players operation @s GoldTotal += @s TempCalc
 
-#Detect if player clicks shop icon
-execute as @a if items entity @s player.cursor minecraft:emerald[minecraft:custom_data={mm_shop:1b}] run function mm:shop/shop_menu
-execute as @a if items entity @s player.cursor minecraft:emerald[minecraft:custom_data={mm_shop:1b}] run scoreboard players set @s shopOpen 1
-execute as @a if items entity @s player.cursor minecraft:emerald[minecraft:custom_data={mm_shop:1b}] run scoreboard players set @s Move 0
-execute as @a[scores={Move=1..}] run scoreboard players set @s shopOpen 0
-execute as @a if items entity @s player.cursor minecraft:emerald[minecraft:custom_data={mm_shop:1b}] run scoreboard players set @s Sprint 0
-execute as @a[scores={Sprint=1..}] run scoreboard players set @s shopOpen 0
-execute as @a if items entity @s player.cursor minecraft:emerald[minecraft:custom_data={mm_shop:1b}] run scoreboard players set @s Crouch 0
-execute as @a[scores={Crouch=1..}] run scoreboard players set @s shopOpen 0
-execute as @a if score @s shopOpen matches 0 run function mm:shop/close_shop
+#Show gold as XP level
+execute if score PvpTimer pvptimer matches 0.. as @a run function mm:gold/show_gold
+execute unless score PvpTimer pvptimer matches 0.. run xp set @a 0 levels
+xp set @a 0 points
+
+#Shop is always open for living players during a round
+scoreboard players set @a shopOpen 0
+execute if score PvpTimer pvptimer matches 0.. run scoreboard players set @a[gamemode=!spectator] shopOpen 1
 
 execute as @a if score @s shopOpen matches 1 run function mm:shop/enforce_all
 
@@ -286,15 +290,6 @@ execute as @a[team=detective] store result storage mm:detpos x int 1 run scorebo
 execute as @a[team=detective] store result storage mm:detpos y int 1 run scoreboard players get @s LiveY
 execute as @a[team=detective] store result storage mm:detpos z int 1 run scoreboard players get @s LiveZ
 
-#SHOP
-#Keep the shop icon pinned in place, immune to both duplication and relocation
-execute as @a store result score @s TempCalc run clear @s minecraft:emerald[minecraft:custom_data={mm_shop:1b}] 0
-execute as @a if score PvpTimer pvptimer matches 0.. if score @s TempCalc matches 0 run function mm:shop/give_shop_icon
-execute as @a if score PvpTimer pvptimer matches 0.. if score @s TempCalc matches 2.. run clear @s minecraft:emerald[minecraft:custom_data={mm_shop:1b}]
-execute as @a if score PvpTimer pvptimer matches 0.. if score @s TempCalc matches 2.. run function mm:shop/give_shop_icon
-execute as @a if score PvpTimer pvptimer matches 0.. if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:17b,components:{"minecraft:custom_data":{mm_shop:1b}}}]}] run clear @s minecraft:emerald[minecraft:custom_data={mm_shop:1b}]
-execute as @a if score PvpTimer pvptimer matches 0.. if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:17b,components:{"minecraft:custom_data":{mm_shop:1b}}}]}] run function mm:shop/give_shop_icon
-
 #5 MINUTE WARNING
 execute if score PvpTimer pvptimer matches 6001 run title @a title {"text":"5 minutes remaining","color":"red","bold":false}
 #1 MINUTE WARNING
@@ -306,7 +301,7 @@ execute if score PvpTimer pvptimer matches 1.. unless entity @a[team=detective] 
 
 #Check which players are alive for early game end
 execute if score PvpTimer pvptimer matches 0.. unless entity @a[team=murderer] run function mm:immediate_end
-execute if score PvpTimer pvptimer matches 0.. unless entity @a[team=innocent] unless entity @a[team=detective] run function mm:immediate_end
+execute if score PvpTimer pvptimer matches 0.. unless entity @a[team=innocent] unless entity @a[team=detective] unless entity @a[team=mutant] run function mm:immediate_end
 
 #Settle falling mannequin body
 execute as @e[type=minecraft:mannequin,tag=falling_body] at @s if entity @s[nbt={OnGround:1b}] run data merge entity @s {immovable:1b}
