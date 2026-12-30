@@ -2,7 +2,7 @@
 
 scoreboard players set GameActive config 0
 execute if score MapWasRandom config matches 1 run scoreboard players set MapSelectIndex config 9
-execute if score MapWasRandom config matches 1 run function mm:apply_map_select_value
+execute if score MapWasRandom config matches 1 run function mm:lobby/apply_map_select_value
 
 scoreboard players set Countdown timer -1
 scoreboard players set PvpTimer pvptimer -1

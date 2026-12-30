@@ -5,8 +5,8 @@ scoreboard players add @s retries 1
 
 execute store result score @s temp run data get entity @s Pos[1] 1
 execute if score @s temp < MapMinHeight config if score @s retries matches ..5 run data modify storage mm:temp target set value "@s"
-execute if score @s temp < MapMinHeight config if score @s retries matches ..5 run function mm:spread_players with storage mm:temp
-execute if score @s temp < MapMinHeight config if score @s retries matches ..5 run function mm:check_player_height
+execute if score @s temp < MapMinHeight config if score @s retries matches ..5 run function mm:game/spread_players with storage mm:temp
+execute if score @s temp < MapMinHeight config if score @s retries matches ..5 run function mm:game/check_player_height
 
 
 #If map is skeld and height has been checked more than 6 times, teleport to set location

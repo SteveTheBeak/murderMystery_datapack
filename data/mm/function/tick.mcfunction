@@ -15,6 +15,13 @@ execute unless score PvpTimer pvptimer matches 0.. if score #timer mm_music matc
 execute as @a unless score @s joined matches 0..1 run attribute @s minecraft:attack_damage base set 0
 execute as @a unless score @s joined matches 0..1 run scoreboard players set @s joined 1
 
+#Mutant punches only do damage when a grab is possible
+execute as @a[team=mutant] run attribute @s minecraft:attack_damage base set 0.001
+execute if entity @a[tag=mm_grabbed] as @a[team=mutant] run attribute @s minecraft:attack_damage base set 0
+execute as @a[team=mutant,scores={MutantCooldown=1..}] run attribute @s minecraft:attack_damage base set 0
+execute as @a[team=!mutant] run attribute @s minecraft:attack_damage base set 0
+execute as @a[team=mutant,scores={MutantCooldown=1..}] run function mm:mutant/cooldown_bar
+
 #Parkour checkpoints
 execute as @a[x=176,y=-52,z=-1255,dx=0,dy=0,dz=0] unless score @s ParkourCP matches 0 run function mm:parkour/checkpoint {cp:0}
 execute as @a[x=243,y=1,z=-1242,dx=0,dy=0,dz=0] unless score @s ParkourCP matches 1 run function mm:parkour/checkpoint {cp:1}
@@ -30,6 +37,9 @@ execute as @a[tag=in_parkour] at @s positioned ~ -75 ~ if entity @s[dy=10] run f
 
 #Check for parkour items
 execute as @a if items entity @s hotbar.5 *[minecraft:custom_data={mm_parkour_reset:1b}] if items entity @s hotbar.3 *[minecraft:custom_data={mm_parkour_restart:1b}] run function mm:parkour/give_items
+
+scoreboard players add ShopClock temp 1
+execute unless score ShopClock temp matches ..9 run scoreboard players set ShopClock temp 0
 
 #GAME START COUNTDOWN
 execute if score Countdown timer matches 1.. run scoreboard players remove Countdown timer 1
@@ -52,7 +62,7 @@ execute if score MapSelectIndex config matches 1 if score Countdown timer matche
 execute if score MapSelectIndex config matches 1 if score Countdown timer matches 20 run kill @e[x=63,y=-20,z=88,dx=181,dy=-50,dz=-92,type=sulfur_cube]
 
 #IMMEDIATE START | PATH 3
-execute if score Countdown timer matches 0 run function mm:immediate_start
+execute if score Countdown timer matches 0 run function mm:game/immediate_start
 
 execute if score PvpTimer pvptimer matches 0.. run function mm:death_manager/logic
 execute as @a[tag=mm_dead] at @s if score PvpTimer pvptimer matches 0.. if score @s EnforceTimer matches 1.. run function mm:death_manager/enforce_position
@@ -140,11 +150,16 @@ function mm:throw_sword/fly_tick
 
 #Game info button
 scoreboard players enable @a GameInfo
-execute as @a[scores={GameInfo=1..}] run function mm:show_game_info
+execute as @a[scores={GameInfo=1..}] run function mm:game/show_game_info
 
 #Particles on spectators hit by the sword
 execute as @a[scores={SpectatorEffects=1..},gamemode=spectator] at @s run particle cloud ^ ^ ^-0.5 0 -0.5 0 0 5 force
 scoreboard players remove @a[scores={SpectatorEffects=1..}] SpectatorEffects 1
+
+#Mutant carrying the target
+execute if entity @a[tag=mm_grabbed] run function mm:mutant/carry_tick
+execute if entity @e[type=armor_stand,tag=mm_carry] unless entity @a[team=mutant] run function mm:mutant/drop
+execute if entity @e[type=armor_stand,tag=mm_carry] unless entity @a[tag=mm_grabbed,gamemode=!spectator] run function mm:mutant/drop
 
 #GOLD DROP
 execute if score PvpTimer pvptimer matches 0.. run function mm:gold/gold_tick
@@ -191,6 +206,9 @@ execute as @a[team=murderer] if score @s SwordAway matches 0 if score @s MeleeCo
 
 #Force-remove any dropped sword sitting on the ground
 kill @e[type=item,tag=!keep]
+
+#Decrement mutant throw cooldown
+execute as @a[scores={MutantCooldown=1..}] run scoreboard players remove @s MutantCooldown 1
 
 #Demote detective that rejoins the game to innocent
 execute as @a[scores={Left=1..},team=detective] run clear @s minecraft:bow[minecraft:custom_data={mm_bow:1b}]
@@ -279,7 +297,6 @@ function mm:shop/prevent_drop_real_loop with storage mm:temp4
 #Remove decoy if its owning murderer has died
 execute as @a[gamemode=spectator] at @s run function mm:shop/kill_owned_decoy with entity @s
 
-
 #Store position of each active player during game
 execute as @a[tag=!mm_dead] if score PvpTimer pvptimer matches 1.. store result score @s LiveX run data get entity @s Pos[0]
 execute as @a[tag=!mm_dead] if score PvpTimer pvptimer matches 1.. store result score @s LiveY run data get entity @s Pos[1]
@@ -300,15 +317,15 @@ execute if score PvpTimer pvptimer matches 1.. run scoreboard players remove Pvp
 execute if score PvpTimer pvptimer matches 1.. unless entity @a[team=detective] unless entity @e[tag=mm_detective_pickup] run function mm:death_manager/drop_detective_bow with storage mm:detpos
 
 #Check which players are alive for early game end
-execute if score PvpTimer pvptimer matches 0.. unless entity @a[team=murderer] run function mm:immediate_end
-execute if score PvpTimer pvptimer matches 0.. unless entity @a[team=innocent] unless entity @a[team=detective] unless entity @a[team=mutant] run function mm:immediate_end
+execute if score PvpTimer pvptimer matches 0.. unless entity @a[team=murderer] run function mm:game/immediate_end
+execute if score PvpTimer pvptimer matches 0.. unless entity @a[team=innocent] unless entity @a[team=detective] unless entity @a[team=mutant] run function mm:game/immediate_end
 
 #Settle falling mannequin body
 execute as @e[type=minecraft:mannequin,tag=falling_body] at @s if entity @s[nbt={OnGround:1b}] run data merge entity @s {immovable:1b}
 execute as @e[type=minecraft:mannequin,tag=falling_body] at @s if entity @s[nbt={OnGround:1b}] run tag @s remove falling_body
 
 #GAME END SEQUENCE | PATH 4
-execute if score PvpTimer pvptimer matches 0 run function mm:immediate_end
+execute if score PvpTimer pvptimer matches 0 run function mm:game/immediate_end
 execute if score PvpTimer pvptimer matches 0 run clear @a
 
 #KILL COOLDOWN MANAGER | PATH 5

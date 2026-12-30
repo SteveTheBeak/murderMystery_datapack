@@ -17,8 +17,8 @@ setblock 1214 205 183 minecraft:redstone_block
 function mm:stats/credit_played
 
 #JESTER WIN | overrides every other result
-execute if entity @a[tag=mm_jester_shot] run schedule function mm:end_game 60
-execute if entity @a[tag=mm_jester_shot] run return run function mm:jester_win
+execute if entity @a[tag=mm_jester_shot] run schedule function mm:game/end_game 60
+execute if entity @a[tag=mm_jester_shot] run return run function mm:game/jester_win
 
 #Announce winners
 #If innocents win - murderers eliminated
@@ -63,4 +63,4 @@ execute if entity @a[team=jester] run tellraw @a [{"text":"The jester was: ","co
 #If the 
 
 function mm:stats/credit_wins
-schedule function mm:end_game 60
+schedule function mm:game/end_game 60

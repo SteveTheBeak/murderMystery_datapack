@@ -24,8 +24,12 @@ scoreboard objectives add Level dummy
 scoreboard objectives add rift dummy
 scoreboard objectives add ParkourCP dummy
 scoreboard objectives add RangeId dummy
+scoreboard objectives add MutantHold dummy
+scoreboard objectives add MutantCooldown dummy
+scoreboard players set #20 MutantCooldown 20
 
 scoreboard objectives add TotemUsed minecraft.used:minecraft.totem_of_undying
+scoreboard objectives add MutantThrow minecraft.used:minecraft.snowball
 
 scoreboard objectives add deaths deathCount
 
@@ -178,10 +182,10 @@ execute unless score #global slots_pool matches -2147483648..2147483647 run scor
 
 execute unless score InfoPage config matches -2147483648..2147483647 run scoreboard players set InfoPage config 0
 
-function mm:apply_map_coords
-function mm:apply_map_filter
-function mm:apply_role_filter
-function mm:apply_shop_filter
+function mm:game/apply_map_coords
+function mm:lobby/apply_map_filter
+function mm:lobby/apply_role_filter
+function mm:lobby/apply_shop_filter
 function mm:info/pages
 function mm:info/refresh
 

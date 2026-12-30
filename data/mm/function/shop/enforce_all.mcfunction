@@ -26,4 +26,5 @@ execute if entity @s[team=jester] if items entity @s player.cursor minecraft:arr
 execute unless score @s ChosenItem matches -1 run function mm:shop/chosen_item
 
 data modify storage mm:temp index set value 0
-function mm:shop/enforce_loop with storage mm:temp
+execute if items entity @s player.cursor * run function mm:shop/enforce_loop with storage mm:temp
+execute unless items entity @s player.cursor * if score ShopClock temp matches 0 run function mm:shop/enforce_loop with storage mm:temp

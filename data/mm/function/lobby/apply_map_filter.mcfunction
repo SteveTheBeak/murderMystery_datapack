@@ -10,6 +10,6 @@ execute if score MapFilterIndex config matches 8 as @e[type=text_display,tag=fil
 
 #Colour display green if map is in randomizer, red if removed
 scoreboard players operation MapProbe config = MapFilterIndex config
-function mm:read_map_filter
+function mm:lobby/read_map_filter
 execute if score MapFilterOff config matches 0 as @e[type=text_display,tag=filter_map_display,limit=1] run data merge entity @s {text:{color:"green"}}
 execute if score MapFilterOff config matches 1 as @e[type=text_display,tag=filter_map_display,limit=1] run data merge entity @s {text:{color:"red"}}

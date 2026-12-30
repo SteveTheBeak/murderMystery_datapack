@@ -14,6 +14,7 @@ scoreboard players set @a gold 0
 scoreboard players set GoldTimer gold 0
 scoreboard players set @a FreezeTimer -1
 scoreboard players set @a DecoyTimer -1
+scoreboard players reset @a MutantCooldown
 
 tag @a remove mm_was_detective
 tag @a remove mm_was_innocent
@@ -38,7 +39,7 @@ execute if score MurdererCountLength config matches 2 if score PlayerCount confi
 execute if score MurdererCountLength config matches 3 if score PlayerCount config matches ..15 run scoreboard players set CanStart config 0
 
 #START GAME | PATH 1.4.1.1
-execute if score CanStart config matches 1 run function mm:start_game
+execute if score CanStart config matches 1 run function mm:game/start_game
 
 #GAME NOT ABLE TO START
 execute if score CanStart config matches 0 run tellraw @a {"text":"Not enough players!","color":"red","bold":true}

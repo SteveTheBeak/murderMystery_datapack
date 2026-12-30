@@ -7,4 +7,4 @@ execute unless score Countdown timer matches 1.. run scoreboard players remove T
 execute unless score Countdown timer matches 1.. if score TimerIndex config matches ..-1 run scoreboard players set TimerIndex config 4
 
 #APPLY VALUE TO TIMER | PATH 1.1.2
-execute unless score Countdown timer matches 1.. run function mm:apply_timer_value
+execute unless score Countdown timer matches 1.. run function mm:lobby/apply_timer_value

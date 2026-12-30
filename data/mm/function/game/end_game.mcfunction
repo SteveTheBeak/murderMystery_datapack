@@ -11,7 +11,7 @@ tag @a remove mm_was_murderer
 tag @a remove mm_was_jester
 scoreboard players set GameActive config 0
 execute if score MapWasRandom config matches 1 run scoreboard players set MapSelectIndex config 9
-execute if score MapWasRandom config matches 1 run function mm:apply_map_select_value
+execute if score MapWasRandom config matches 1 run function mm:lobby/apply_map_select_value
 
 #Remove effects for moon
 execute as @a run attribute @s minecraft:gravity base set 0.08

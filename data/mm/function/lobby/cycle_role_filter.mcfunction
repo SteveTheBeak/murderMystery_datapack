@@ -5,4 +5,4 @@ execute at @s unless score Countdown timer matches 1.. run playsound minecraft:u
 execute unless score Countdown timer matches 1.. run scoreboard players add RoleFilterIndex config 1
 execute unless score Countdown timer matches 1.. if score RoleFilterIndex config matches 2.. run scoreboard players set RoleFilterIndex config 0
 
-execute unless score Countdown timer matches 1.. run function mm:apply_role_filter
+execute unless score Countdown timer matches 1.. run function mm:lobby/apply_role_filter

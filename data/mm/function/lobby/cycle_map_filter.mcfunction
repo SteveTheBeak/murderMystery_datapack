@@ -5,4 +5,4 @@ execute at @s unless score Countdown timer matches 1.. run playsound minecraft:u
 execute unless score Countdown timer matches 1.. run scoreboard players add MapFilterIndex config 1
 execute unless score Countdown timer matches 1.. if score MapFilterIndex config matches 9.. run scoreboard players set MapFilterIndex config 0
 
-execute unless score Countdown timer matches 1.. run function mm:apply_map_filter
+execute unless score Countdown timer matches 1.. run function mm:lobby/apply_map_filter

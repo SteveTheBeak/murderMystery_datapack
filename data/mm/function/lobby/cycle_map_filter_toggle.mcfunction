@@ -5,7 +5,7 @@ execute if score Countdown timer matches 1.. run return 0
 
 #Can't remove the last remaining map
 scoreboard players operation MapProbe config = MapFilterIndex config
-function mm:read_map_filter
+function mm:lobby/read_map_filter
 execute if score MapFilterOff config matches 0 if score MapsOff config matches 8.. at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1
 execute if score MapFilterOff config matches 0 if score MapsOff config matches 8.. run return 0
 
@@ -24,4 +24,4 @@ execute if score MapFilterIndex config matches 6 store success score Underwater 
 execute if score MapFilterIndex config matches 7 store success score Moon mapFilter unless score Moon mapFilter matches 1
 execute if score MapFilterIndex config matches 8 store success score Cathedral mapFilter unless score Cathedral mapFilter matches 1
 
-function mm:apply_map_filter
+function mm:lobby/apply_map_filter

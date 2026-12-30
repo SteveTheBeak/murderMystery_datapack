@@ -138,7 +138,7 @@ cycle_map_select_back.mcfunction
 start_game.mcfunction
 
  Line 9 (MapWasRandom): change matches 9 to matches R.
- Line 10 (function mm:pick_random_map): change matches 9 to matches R.
+ Line 10 (function mm:game/pick_random_map): change matches 9 to matches R.
  Add a time-of-day line (noon or midnight): execute if score MapSelectIndex config matches N run time set minecraft:noon
 
 end_game.mcfunction

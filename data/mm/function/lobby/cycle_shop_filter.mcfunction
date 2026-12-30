@@ -15,4 +15,4 @@ execute if score Detective ShopIndex matches 4.. run scoreboard players set Dete
 execute if score Murderer ShopIndex matches 4.. run scoreboard players set Murderer ShopIndex 0
 execute if score Jester ShopIndex matches 4.. run scoreboard players set Jester ShopIndex 0
 
-function mm:apply_shop_filter
+function mm:lobby/apply_shop_filter

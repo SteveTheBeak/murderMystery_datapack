@@ -7,4 +7,4 @@ execute unless score Countdown timer matches 1.. run scoreboard players remove M
 execute unless score Countdown timer matches 1.. if score MurdererCountIndex config matches ..-1 run scoreboard players set MurdererCountIndex config 2
 
 #APPLY VALUE TO DISPLAY | PATH 1.2.1
-execute unless score Countdown timer matches 1.. run function mm:apply_murderer_count_value
+execute unless score Countdown timer matches 1.. run function mm:lobby/apply_murderer_count_value

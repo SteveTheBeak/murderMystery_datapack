@@ -42,7 +42,7 @@ execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_throw
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_fake:1b}}}}] run kill @s
 
 #If the detective shot the jester, the jester wins - end the game
-execute if entity @s[team=jester,tag=mm_jester_shot] run function mm:immediate_end
+execute if entity @s[team=jester,tag=mm_jester_shot] run function mm:game/immediate_end
 
 #If anyone else killed the jester, they lose the challenge and the game continues
 execute if entity @s[team=jester,tag=!mm_jester_shot] run tellraw @a {"text":"The Jester was killed and lost the challenge!","color":"light_purple","bold":true}

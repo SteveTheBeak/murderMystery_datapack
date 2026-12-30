@@ -39,10 +39,10 @@ execute as @a if score MapSelectIndex config matches 7 run attribute @s minecraf
 execute as @a if score MapSelectIndex config matches 7 run attribute @s minecraft:air_drag_modifier base set 1.3
 
 #SPREAD PLAYERS | PATH 3.1
-execute run function mm:spread_players with storage mm:temp
+execute run function mm:game/spread_players with storage mm:temp
 
 #CHECK PLAYER HEIGHT | PATH 3.2
-execute run execute as @a run function mm:check_player_height
+execute run execute as @a run function mm:game/check_player_height
 
 execute run scoreboard players set GameActive config 0
 execute as @e[type=text_display,tag=start_button_display,limit=1] run data merge entity @s {text:{text:"START GAME",color:"green",bold:true}}
@@ -51,7 +51,7 @@ execute run scoreboard players set Countdown timer -1
 scoreboard players set @a retries 0
 
 #IN GAME PROCEDURES | PATH 3.3
-execute run function mm:in_game
+execute run function mm:game/in_game
 
 #Tell murderers who the murderers (their teammates) are
 execute run tellraw @a[team=murderer] [{"text":"Murderers: ","color":"red"},{"selector":"@a[tag=mm_was_murderer]","color":"red"}]

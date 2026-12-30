@@ -1,11 +1,117 @@
-$execute unless data storage mm:shop realItems[$(index)] run return 0
-$data modify storage mm:temp4 tag set from storage mm:shop realItems[$(index)].tag
-$data modify storage mm:temp4 giveFunction set from storage mm:shop realItems[$(index)].giveFunction
-$data modify storage mm:temp4 itemDef set from storage mm:shop realItems[$(index)].itemDef
-$data modify storage mm:temp4 rawSlot set from storage mm:shop realItems[$(index)].rawSlot
-$data modify storage mm:temp4 giveSlot set from storage mm:shop realItems[$(index)].giveSlot
-function mm:shop/prevent_drop_real_detect with storage mm:temp4
-$scoreboard players set DropLoopIndex temp $(index)
-scoreboard players add DropLoopIndex temp 1
-execute store result storage mm:temp4 index int 1 run scoreboard players get DropLoopIndex temp
-function mm:shop/prevent_drop_real_loop with storage mm:temp4
+#Written out per item so the commands are only parsed on /reload. If you edit the item lists in load, update this file too.
+#Nothing to do if no items are on the ground
+execute unless entity @e[type=item] run return 0
+
+#mm_shop_invisibility_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_invisibility_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[0]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_invisibility_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_invisibility_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_invisibility_real:1b}}}}] run kill @s
+
+#mm_shop_speed_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_speed_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[1]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_speed_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_speed_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_speed_real:1b}}}}] run kill @s
+
+#mm_shop_bow_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_bow_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[2]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_bow_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_bow_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_bow_real:1b}}}}] run kill @s
+
+#mm_shop_extralife_display
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_display:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[3]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_display:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_display:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_display:1b}}}}] run kill @s
+
+#mm_shop_extralife_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[4]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_real:1b}}}}] run kill @s
+
+#mm_shop_detective_glow_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_detective_glow_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[5]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_detective_glow_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_detective_glow_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_detective_glow_real:1b}}}}] run kill @s
+
+#mm_shop_freeze_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_freeze_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[6]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_freeze_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_freeze_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_freeze_real:1b}}}}] run kill @s
+
+#mm_shop_darkness_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[7]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}}] run kill @s
+
+#mm_shop_murderer_deceive_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_murderer_deceive_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[8]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_murderer_deceive_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_murderer_deceive_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_murderer_deceive_real:1b}}}}] run kill @s
+
+#mm_shop_rocket_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_rocket_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[9]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_rocket_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_rocket_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_rocket_real:1b}}}}] run kill @s
+
+#mm_oneshot_arrow
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_oneshot_arrow:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[10]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_oneshot_arrow:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_oneshot_arrow:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_oneshot_arrow:1b}}}}] run kill @s
+
+#mm_shop_killsound_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_killsound_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[11]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_killsound_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_killsound_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_killsound_real:1b}}}}] run kill @s
+
+#mm_shop_swap_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_swap_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[12]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_swap_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_swap_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_swap_real:1b}}}}] run kill @s
+
+#mm_shop_frenzy_real
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[13]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}}] run kill @s
+
+#mm_parkour_reset
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_reset:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[14]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_reset:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_reset:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_reset:1b}}}}] run kill @s
+
+#mm_parkour_restart
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_restart:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[15]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_restart:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_restart:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_restart:1b}}}}] run kill @s
+
+#mm_range_throw
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_throw:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[16]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_throw:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_throw:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_throw:1b}}}}] run kill @s
+
+#mm_range_bow
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_bow:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[17]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_bow:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_bow:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_bow:1b}}}}] run kill @s
+
+#mm_range_arrow
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_arrow:1b}}}}] run data modify storage mm:temp4 {} merge from storage mm:shop realItems[18]
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_arrow:1b}}}}] run data modify storage mm:temp4 Thrower set from entity @s Thrower
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_arrow:1b}}}}] run function mm:shop/prevent_drop_real_give with storage mm:temp4
+execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_arrow:1b}}}}] run kill @s

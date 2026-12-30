@@ -26,4 +26,4 @@ execute if entity @s[tag=jester_shop] if score Jester ShopIndex matches 3 store 
 
 execute if entity @s[tag=mutant_shop] store success score shop_invisibility config unless score shop_invisibility config matches 1
 
-function mm:apply_shop_filter
+function mm:lobby/apply_shop_filter

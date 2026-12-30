@@ -17,7 +17,7 @@ scoreboard players set @a SwordAway 0
 #TEAM SELECTION
 scoreboard players operation MurdererLoop temp = MurdererCountLength config
 #ASSIGN MURDERERS | PATH 3.3.1
-function mm:assign_murderers
+function mm:game/assign_murderers
 execute as @r[team=!murderer] run team join detective @s
 execute unless score Jester roleFilter matches 1 as @r[team=!murderer,team=!detective] run team join jester @s
 execute unless score Mutant roleFilter matches 1 as @r[team=!murderer,team=!detective,team=!jester] run team join mutant @s

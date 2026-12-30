@@ -1,0 +1,2 @@
+clear @s minecraft:snowball[minecraft:custom_data={mm_mutant_ball:1b}]
+item replace entity @s hotbar.0 with minecraft:snowball[minecraft:custom_data={mm_mutant_ball:1b},minecraft:custom_name={"text":"Throw","color":"dark_green","italic":false}]
