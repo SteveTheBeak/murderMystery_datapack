@@ -1,7 +1,7 @@
 #BUTTON INTERACTION DETECTION SYSTEM | PATH 1
 
 #Game master lock
-execute if score GmActive config matches 1 run function mm:gm/lock_buttons
+execute unless score GameActive config matches 1 unless score PvpTimer pvptimer matches 0.. if score GmActive config matches 1 run function mm:gm/lock_buttons
 
 #TIMER CYCLE | PATH 1.1
 execute as @e[type=interaction,tag=setting_timer] if data entity @s interaction run function mm:lobby/cycle_timer

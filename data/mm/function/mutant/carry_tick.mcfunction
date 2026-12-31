@@ -3,7 +3,7 @@ scoreboard players reset @a MutantThrow
 
 #Still held: follow the mutant and keep the snowball in slot 1
 execute unless entity @a[tag=mm_thrown] at @a[team=mutant,limit=1] run tp @e[type=armor_stand,tag=mm_carry] ~ ~2 ~
-execute unless entity @a[tag=mm_thrown] as @a[team=mutant] unless items entity @s hotbar.0 minecraft:snowball[minecraft:custom_data={mm_mutant_ball:1b}] run function mm:mutant/give_ball
+execute unless entity @a[tag=mm_thrown] as @a[team=mutant] unless items entity @s hotbar.0 minecraft:snowball[minecraft:custom_data={mm_mutant_ball:1b}] unless items entity @s hotbar.4 minecraft:snowball[minecraft:custom_data={mm_mutant_ball:1b}] run function mm:mutant/give_ball
 
 execute unless entity @a[tag=mm_thrown] as @a[tag=mm_grabbed] run ride @s mount @e[type=armor_stand,tag=mm_carry,limit=1]
 execute as @a[tag=mm_thrown] run ride @s mount @e[type=snowball,tag=mm_mutant_ball,limit=1]

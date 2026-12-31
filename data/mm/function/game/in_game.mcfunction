@@ -54,4 +54,4 @@ tellraw @a[team=detective] {"text":"Find and shoot the murderer(s).","color":"bl
 tellraw @a[team=jester] {"text":"Win by getting shot ONLY by the detective.","color":"light_purple"}
 
 #Instructions for mutant
-tellraw @a[team=mutant] {"text":"Find and kill your target to be cured.","color":"dark_green"}
+tellraw @a[team=mutant] {"text":"Win by killing your target.","color":"dark_green"}

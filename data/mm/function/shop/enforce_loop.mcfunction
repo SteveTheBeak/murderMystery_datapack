@@ -54,24 +54,6 @@ execute if score @s ShopCalc matches 2.. run function mm:shop/give_shop_items
 execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:20b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run clear @s minecraft:spyglass[minecraft:custom_data={mm_shop_item:1b}]
 execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:20b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run function mm:shop/give_shop_items
 
-#minecraft:sculk_sensor slot 11
-execute if items entity @s player.cursor minecraft:sculk_sensor[minecraft:custom_data={mm_shop_item:1b}] run item replace entity @s player.cursor with air
-execute store result score @s ShopCalc run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_item:1b}] 0
-execute if score @s ShopCalc matches 0 run function mm:shop/give_shop_items
-execute if score @s ShopCalc matches 2.. run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_item:1b}]
-execute if score @s ShopCalc matches 2.. run function mm:shop/give_shop_items
-execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:20b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_item:1b}]
-execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:20b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run function mm:shop/give_shop_items
-
-#minecraft:bone slot 11
-execute if items entity @s player.cursor minecraft:bone[minecraft:custom_data={mm_shop_item:1b}] run item replace entity @s player.cursor with air
-execute store result score @s ShopCalc run clear @s minecraft:bone[minecraft:custom_data={mm_shop_item:1b}] 0
-execute if score @s ShopCalc matches 0 run function mm:shop/give_shop_items
-execute if score @s ShopCalc matches 2.. run clear @s minecraft:bone[minecraft:custom_data={mm_shop_item:1b}]
-execute if score @s ShopCalc matches 2.. run function mm:shop/give_shop_items
-execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:20b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run clear @s minecraft:bone[minecraft:custom_data={mm_shop_item:1b}]
-execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:20b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run function mm:shop/give_shop_items
-
 #minecraft:ice slot 14
 execute if items entity @s player.cursor minecraft:ice[minecraft:custom_data={mm_shop_item:1b}] run item replace entity @s player.cursor with air
 execute store result score @s ShopCalc run clear @s minecraft:ice[minecraft:custom_data={mm_shop_item:1b}] 0
@@ -80,6 +62,15 @@ execute if score @s ShopCalc matches 2.. run clear @s minecraft:ice[minecraft:cu
 execute if score @s ShopCalc matches 2.. run function mm:shop/give_shop_items
 execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:23b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run clear @s minecraft:ice[minecraft:custom_data={mm_shop_item:1b}]
 execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:23b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run function mm:shop/give_shop_items
+
+#minecraft:sculk slot 11
+execute if items entity @s player.cursor minecraft:sculk[minecraft:custom_data={mm_shop_item:1b}] run item replace entity @s player.cursor with air
+execute store result score @s ShopCalc run clear @s minecraft:sculk[minecraft:custom_data={mm_shop_item:1b}] 0
+execute if score @s ShopCalc matches 0 run function mm:shop/give_shop_items
+execute if score @s ShopCalc matches 2.. run clear @s minecraft:sculk[minecraft:custom_data={mm_shop_item:1b}]
+execute if score @s ShopCalc matches 2.. run function mm:shop/give_shop_items
+execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:20b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run clear @s minecraft:sculk[minecraft:custom_data={mm_shop_item:1b}]
+execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:20b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run function mm:shop/give_shop_items
 
 #minecraft:player_head slot 14
 execute if items entity @s player.cursor minecraft:player_head[minecraft:custom_data={mm_shop_item:1b}] run item replace entity @s player.cursor with air
@@ -124,4 +115,31 @@ execute if score @s ShopCalc matches 0 run function mm:shop/give_shop_items
 execute if score @s ShopCalc matches 2.. run clear @s minecraft:arrow[minecraft:custom_data={mm_shop_item:1b}]
 execute if score @s ShopCalc matches 2.. run function mm:shop/give_shop_items
 execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:24b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run clear @s minecraft:arrow[minecraft:custom_data={mm_shop_item:1b}]
+execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:24b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run function mm:shop/give_shop_items
+
+#minecraft:rabbit_foot slot 11
+execute if items entity @s player.cursor minecraft:rabbit_foot[minecraft:custom_data={mm_shop_item:1b}] run item replace entity @s player.cursor with air
+execute store result score @s ShopCalc run clear @s minecraft:rabbit_foot[minecraft:custom_data={mm_shop_item:1b}] 0
+execute if score @s ShopCalc matches 0 run function mm:shop/give_shop_items
+execute if score @s ShopCalc matches 2.. run clear @s minecraft:rabbit_foot[minecraft:custom_data={mm_shop_item:1b}]
+execute if score @s ShopCalc matches 2.. run function mm:shop/give_shop_items
+execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:20b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run clear @s minecraft:rabbit_foot[minecraft:custom_data={mm_shop_item:1b}]
+execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:20b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run function mm:shop/give_shop_items
+
+#minecraft:sculk_sensor slot 14
+execute if items entity @s player.cursor minecraft:sculk_sensor[minecraft:custom_data={mm_shop_item:1b}] run item replace entity @s player.cursor with air
+execute store result score @s ShopCalc run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_item:1b}] 0
+execute if score @s ShopCalc matches 0 run function mm:shop/give_shop_items
+execute if score @s ShopCalc matches 2.. run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_item:1b}]
+execute if score @s ShopCalc matches 2.. run function mm:shop/give_shop_items
+execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:23b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_item:1b}]
+execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:23b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run function mm:shop/give_shop_items
+
+#minecraft:ender_eye slot 15
+execute if items entity @s player.cursor minecraft:ender_eye[minecraft:custom_data={mm_shop_item:1b}] run item replace entity @s player.cursor with air
+execute store result score @s ShopCalc run clear @s minecraft:ender_eye[minecraft:custom_data={mm_shop_item:1b}] 0
+execute if score @s ShopCalc matches 0 run function mm:shop/give_shop_items
+execute if score @s ShopCalc matches 2.. run clear @s minecraft:ender_eye[minecraft:custom_data={mm_shop_item:1b}]
+execute if score @s ShopCalc matches 2.. run function mm:shop/give_shop_items
+execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:24b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run clear @s minecraft:ender_eye[minecraft:custom_data={mm_shop_item:1b}]
 execute if score @s ShopCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:24b,components:{"minecraft:custom_data":{mm_shop_item:1b}}}]}] run function mm:shop/give_shop_items

@@ -6,7 +6,9 @@ tag @a remove door_clicked
 stopsound @a record mm:music.run_for_your_life
 
 gamemode spectator @s
-tellraw @s[tag=!mm_jester_shot] {"text":"You died! You are now a ghost, and can protect innocents by body-blocking a flying sword, but only once.","color":"gray","italic":true}
+tellraw @s[tag=!mm_jester_shot,tag=!mm_was_murderer] {"text":"You died! You are now a ghost, and can protect innocents by body-blocking a flying sword, but only once.","color":"gray","italic":true}
+tellraw @s[tag=mm_was_murderer] {"text":"You died! You are now a ghost!","color":"gray","italic":true}
+
 title @s[tag=!mm_jester_shot] title {"text":"💀","color":"red"}
 
 scoreboard players set @s deaths 0
@@ -41,15 +43,23 @@ execute if entity @s[team=detective] run function mm:death_manager/drop_detectiv
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_throw:1b}}}}] run kill @s
 execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_fake:1b}}}}] run kill @s
 
-#If the detective shot the jester, the jester wins - end the game
-execute if entity @s[team=jester,tag=mm_jester_shot] run function mm:game/immediate_end
-
 #If anyone else killed the jester, they lose the challenge and the game continues
 execute if entity @s[team=jester,tag=!mm_jester_shot] run tellraw @a {"text":"The Jester was killed and lost the challenge!","color":"light_purple","bold":true}
 execute if entity @s[team=jester,tag=!mm_jester_shot] run tellraw @a [{"text":"The jester was: ","color":"light_purple"},{"selector":"@a[tag=mm_was_jester]","color":"light_purple"}]
 
-#If mutant's target dies from other causes and murderer is still alive, give the mutant a new target
-execute if entity @s[tag=mm_mutant_target] unless entity @a[tag=mm_mutant_target,team=!] if entity @a[team=murderer] if entity @a[team=mutant,tag=!mm_cured] run tellraw @s {"text":"Your target was killed, so you will receive a new one.","color":"dark_green"}
-execute if entity @s[tag=mm_mutant_target] unless entity @a[tag=mm_mutant_target,team=!] if entity @a[team=murderer] if entity @a[team=mutant,tag=!mm_cured] run function mm:mutant/assign_target
+#If the mutant dies, they lose the challenge and the game continues
+execute if entity @s[team=mutant,tag=!mm_mutant_wrong] unless entity @a[tag=mm_mutant_won] run tellraw @a {"text":"The Mutant was killed and lost the challenge!","color":"dark_green","bold":true}
+execute if entity @s[team=mutant,tag=mm_mutant_wrong] unless entity @a[tag=mm_mutant_won] run tellraw @a {"text":"The Mutant killed the wrong player and lost the challenge!","color":"dark_green","bold":true}
+execute if entity @s[team=mutant] unless entity @a[tag=mm_mutant_won] run tellraw @a [{"text":"The Mutant was: ","color":"dark_green"},{"selector":"@a[tag=mm_was_mutant]","color":"dark_green"}]
+
+#If the detective shot the jester, the jester wins - end the game
+execute if entity @s[team=jester,tag=mm_jester_shot] run function mm:game/immediate_end
 
 team leave @s
+
+#If the mutant killed their target, the mutant wins - end the game
+execute if entity @s[tag=mm_mutant_victim] run function mm:game/immediate_end
+
+#If mutant's target dies from other causes and murderer is still alive, give the mutant a new target
+execute if entity @s[tag=mm_mutant_target] unless entity @a[tag=mm_mutant_target,team=!] if entity @a[team=murderer] if entity @a[team=mutant] unless entity @a[tag=mm_mutant_won] run tellraw @a[team=mutant] {"text":"Your target was killed, so you will receive a new one.","color":"dark_green"}
+execute if entity @s[tag=mm_mutant_target] unless entity @a[tag=mm_mutant_target,team=!] if entity @a[team=murderer] if entity @a[team=mutant] unless entity @a[tag=mm_mutant_won] run function mm:mutant/assign_target

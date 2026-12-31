@@ -158,43 +158,49 @@ scoreboard players remove @a[scores={SpectatorEffects=1..}] SpectatorEffects 1
 
 #Mutant carrying the target
 execute if entity @a[tag=mm_grabbed] run function mm:mutant/carry_tick
-execute if entity @e[type=armor_stand,tag=mm_carry] unless entity @a[team=mutant] run function mm:mutant/drop
+execute if entity @e[type=armor_stand,tag=mm_carry] unless entity @a[tag=mm_thrown] unless entity @a[team=mutant] run function mm:mutant/drop
 execute if entity @e[type=armor_stand,tag=mm_carry] unless entity @a[tag=mm_grabbed,gamemode=!spectator] run function mm:mutant/drop
 
 #GOLD DROP
 execute if score PvpTimer pvptimer matches 0.. run function mm:gold/gold_tick
 
 #Tag any freshly-dropped gold so it survives cleanup and is identifiable for pickup later
-execute as @e[type=item,nbt={Item:{id:"minecraft:gold_ingot",components:{"minecraft:custom_data":{mm_gold:1b}}}}] run tag @s add mm_gold
-execute as @e[type=item,nbt={Item:{id:"minecraft:gold_ingot",components:{"minecraft:custom_data":{mm_gold:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{id:"minecraft:gold_ingot",components:{"minecraft:custom_data":{mm_gold:1b}}}}] run tag @s add mm_gold
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{id:"minecraft:gold_ingot",components:{"minecraft:custom_data":{mm_gold:1b}}}}] run tag @s add keep
 
 #Tag purchased shop items so they survive cleanup too
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_invisibility_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_speed_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_bow_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_oneshot_arrow:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_display:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_detective_glow_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_freeze_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_murderer_deceive_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_rocket_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_killsound_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_swap_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{id:"minecraft:trial_key"}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{id:"minecraft:ominous_trial_key"}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{id:"minecraft:rotten_flesh"}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{id:"minecraft:pumpkin_seeds"}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_invisibility_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_speed_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_bow_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_oneshot_arrow:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_extralife_display:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_detective_glow_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_freeze_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_murderer_deceive_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_rocket_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_killsound_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_swap_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_smell_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_hear_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_shop_sight_real:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{id:"minecraft:trial_key"}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{id:"minecraft:ominous_trial_key"}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{id:"minecraft:rotten_flesh"}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{id:"minecraft:pumpkin_seeds"}}] run tag @s add keep
 #Tag parkour items for same reason
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_reset:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_restart:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_reset:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_parkour_restart:1b}}}}] run tag @s add keep
 #Shooting range
 function mm:shooting_range/tick
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_throw:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_bow:1b}}}}] run tag @s add keep
-execute as @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_range_arrow:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_range_throw:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_range_bow:1b}}}}] run tag @s add keep
+execute as @e[type=item,tag=!mm_sorted,nbt={Item:{components:{"minecraft:custom_data":{mm_range_arrow:1b}}}}] run tag @s add keep
+
+#All items on the ground have now been checked
+tag @e[type=item] add mm_sorted
 
 #Regive purchased shop items that got hotkey-swapped with the murderer's sword or detective's bow/arrow
 function mm:shop/stop_swap
@@ -233,11 +239,6 @@ execute as @e[type=arrow,tag=!mm_handled,nbt={item:{components:{"minecraft:custo
 execute as @e[type=arrow,tag=!mm_handled,nbt={item:{components:{"minecraft:custom_data":{mm_oneshot_arrow:1b}}}}] run function mm:shop/clear_item with entity @s
 execute as @e[type=arrow,tag=!mm_handled,nbt={item:{components:{"minecraft:custom_data":{mm_oneshot_arrow:1b}}}}] run tag @s add mm_handled
 
-#Force-remove any dropped bow/arrow sitting on the ground
-kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_bow:1b}}}}]
-kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{mm_arrow:1b}}}}]
-
-
 #Detective bow pickup — visual only, proximity-based, innocents only
 execute as @e[tag=mm_detective_pickup] at @s as @a[team=innocent,distance=..1.5,sort=nearest,limit=1] at @s run function mm:death_manager/become_detective
 
@@ -264,7 +265,7 @@ execute as @a[team=detective] if score @s TempCalc matches 2.. run item replace 
 execute as @a store result score @s TempCalc run clear @s minecraft:gold_ingot[minecraft:custom_data={mm_gold:1b}] 0
 execute as @a if score @s TempCalc matches 1.. run scoreboard players operation @s gold += @s TempCalc
 execute as @a if score @s TempCalc matches 1.. run clear @s minecraft:gold_ingot[minecraft:custom_data={mm_gold:1b}]
-execute as @a if score @s TempCalc matches 1.. run scoreboard players operation @s GoldTotal += @s TempCalc
+execute unless score DebugMode config matches 1 as @a if score @s TempCalc matches 1.. run scoreboard players operation @s GoldTotal += @s TempCalc
 
 #Show gold as XP level
 execute if score PvpTimer pvptimer matches 0.. as @a run function mm:gold/show_gold

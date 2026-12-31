@@ -14,7 +14,7 @@ execute if entity @s[team=detective] if items entity @s player.cursor minecraft:
 execute if entity @s[team=detective] if items entity @s player.cursor minecraft:totem_of_undying[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 7
 
 #Murderer
-execute if entity @s[team=murderer] if items entity @s player.cursor minecraft:sculk_sensor[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 8
+execute if entity @s[team=murderer] if items entity @s player.cursor minecraft:sculk[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 8
 execute if entity @s[team=murderer] if items entity @s player.cursor minecraft:player_head[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 9
 execute if entity @s[team=murderer] if items entity @s player.cursor minecraft:crossbow[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 10
 
@@ -22,6 +22,11 @@ execute if entity @s[team=murderer] if items entity @s player.cursor minecraft:c
 execute if entity @s[team=jester] if items entity @s player.cursor minecraft:bone[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 11
 execute if entity @s[team=jester] if items entity @s player.cursor minecraft:stick[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 12
 execute if entity @s[team=jester] if items entity @s player.cursor minecraft:arrow[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 13
+
+#Mutant
+execute if entity @s[team=mutant] if items entity @s player.cursor minecraft:rabbit_foot[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 14
+execute if entity @s[team=mutant] if items entity @s player.cursor minecraft:sculk_sensor[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 15
+execute if entity @s[team=mutant] if items entity @s player.cursor minecraft:ender_eye[minecraft:custom_data={mm_shop_item:1b}] run scoreboard players set @s ChosenItem 16
 
 execute unless score @s ChosenItem matches -1 run function mm:shop/chosen_item
 

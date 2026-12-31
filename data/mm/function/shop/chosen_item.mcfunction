@@ -12,6 +12,9 @@ execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_sh
 execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_killsound_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
 execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
 execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_swap_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
+execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_smell_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
+execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_hear_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
+execute if entity @s[nbt={Inventory:[{components:{"minecraft:custom_data":{mm_shop_sight_real:1b}}}]}] run scoreboard players set @s HasShopItem 1
 
 execute if score @s HasShopItem matches 1 run tellraw @s {"text":"You already bought an item!","color":"red"}
 execute if score @s HasShopItem matches 1 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
@@ -61,10 +64,10 @@ execute if score @s ChosenItem matches 7 if score @s HasShopItem matches 0 if sc
 execute if score @s ChosenItem matches 7 if score @s HasShopItem matches 0 if score @s gold matches 20.. run scoreboard players remove @s gold 20
 
 #Murderer
-#sculk sensor
+#sculk
 execute if score @s ChosenItem matches 8 if score @s HasShopItem matches 0 if score @s gold matches ..4 run tellraw @s {"text":"Not enough gold!","color":"red"}
 execute if score @s ChosenItem matches 8 if score @s HasShopItem matches 0 if score @s gold matches ..4 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
-execute if score @s ChosenItem matches 8 if score @s HasShopItem matches 0 if score @s gold matches 5.. run item replace entity @s hotbar.4 with minecraft:sculk_sensor[minecraft:custom_data={mm_shop_darkness_real:1b},minecraft:custom_name={"text":"Give Players Darkness","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s ChosenItem matches 8 if score @s HasShopItem matches 0 if score @s gold matches 5.. run item replace entity @s hotbar.4 with minecraft:sculk[minecraft:custom_data={mm_shop_darkness_real:1b},minecraft:custom_name={"text":"Give Players Darkness","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
 execute if score @s ChosenItem matches 8 if score @s HasShopItem matches 0 if score @s gold matches 5.. run scoreboard players remove @s gold 5
 #player head
 execute if score @s ChosenItem matches 9 if score @s HasShopItem matches 0 if score @s gold matches ..9 run tellraw @s {"text":"Not enough gold!","color":"red"}
@@ -93,6 +96,24 @@ execute if score @s ChosenItem matches 13 if score @s HasShopItem matches 0 if s
 execute if score @s ChosenItem matches 13 if score @s HasShopItem matches 0 if score @s gold matches ..19 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
 execute if score @s ChosenItem matches 13 if score @s HasShopItem matches 0 if score @s gold matches 20.. run item replace entity @s hotbar.4 with minecraft:arrow[minecraft:custom_data={mm_shop_frenzy_real:1b},minecraft:custom_name={"text":"Detective Rapid-Fires Arrows","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
 execute if score @s ChosenItem matches 13 if score @s HasShopItem matches 0 if score @s gold matches 20.. run scoreboard players remove @s gold 20
+
+#Mutant
+#rabbit foot
+execute if score @s ChosenItem matches 14 if score @s HasShopItem matches 0 if score @s gold matches ..3 run tellraw @s {"text":"Not enough gold!","color":"red"}
+execute if score @s ChosenItem matches 14 if score @s HasShopItem matches 0 if score @s gold matches ..3 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
+execute if score @s ChosenItem matches 14 if score @s HasShopItem matches 0 if score @s gold matches 4.. run item replace entity @s hotbar.4 with minecraft:rabbit_foot[minecraft:custom_data={mm_shop_smell_real:1b},minecraft:custom_name={"text":"Detect Players","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s ChosenItem matches 14 if score @s HasShopItem matches 0 if score @s gold matches 4.. run scoreboard players remove @s gold 4
+#sculk_sensor
+execute if score @s ChosenItem matches 15 if score @s HasShopItem matches 0 if score @s gold matches ..7 run tellraw @s {"text":"Not enough gold!","color":"red"}
+execute if score @s ChosenItem matches 15 if score @s HasShopItem matches 0 if score @s gold matches ..7 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
+execute if score @s ChosenItem matches 15 if score @s HasShopItem matches 0 if score @s gold matches 8.. run item replace entity @s hotbar.4 with minecraft:sculk_sensor[minecraft:custom_data={mm_shop_hear_real:1b},minecraft:custom_name={"text":"Hear Murderer","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s ChosenItem matches 15 if score @s HasShopItem matches 0 if score @s gold matches 8.. run scoreboard players remove @s gold 8
+#ender eye
+execute if score @s ChosenItem matches 16 if score @s HasShopItem matches 0 if score @s gold matches ..13 run tellraw @s {"text":"Not enough gold!","color":"red"}
+execute if score @s ChosenItem matches 16 if score @s HasShopItem matches 0 if score @s gold matches ..13 at @s run playsound minecraft:entity.villager.no block @a ~ ~ ~ 1 1.2
+execute if score @s ChosenItem matches 16 if score @s HasShopItem matches 0 if score @s gold matches 14.. run item replace entity @s hotbar.4 with minecraft:ender_eye[minecraft:custom_data={mm_shop_sight_real:1b},minecraft:custom_name={"text":"See Your Target","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s ChosenItem matches 16 if score @s HasShopItem matches 0 if score @s gold matches 14.. run scoreboard players remove @s gold 14
+
 
 #Refresh gold ingot
 execute if items entity @s inventory.0 minecraft:gold_ingot[minecraft:custom_data={mm_shop_gold:1b}] run item replace entity @s inventory.0 with air

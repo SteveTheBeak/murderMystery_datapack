@@ -24,6 +24,9 @@ execute if entity @s[tag=jester_shop] if score Jester ShopIndex matches 1 store 
 execute if entity @s[tag=jester_shop] if score Jester ShopIndex matches 2 store success score shop_jester_frenzy config unless score shop_jester_frenzy config matches 1
 execute if entity @s[tag=jester_shop] if score Jester ShopIndex matches 3 store success score shop_jester_swap config unless score shop_jester_swap config matches 1
 
-execute if entity @s[tag=mutant_shop] store success score shop_invisibility config unless score shop_invisibility config matches 1
+execute if entity @s[tag=mutant_shop] if score Mutant ShopIndex matches 0 store success score shop_mutant_smell config unless score shop_mutant_smell config matches 1
+execute if entity @s[tag=mutant_shop] if score Mutant ShopIndex matches 1 store success score shop_invisibility config unless score shop_invisibility config matches 1
+execute if entity @s[tag=mutant_shop] if score Mutant ShopIndex matches 2 store success score shop_mutant_hear config unless score shop_mutant_hear config matches 1
+execute if entity @s[tag=mutant_shop] if score Mutant ShopIndex matches 3 store success score shop_mutant_sight config unless score shop_mutant_sight config matches 1
 
 function mm:lobby/apply_shop_filter

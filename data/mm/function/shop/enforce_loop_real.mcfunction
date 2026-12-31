@@ -71,14 +71,14 @@ execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b
 execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_freeze_real:1b}}}]}] run item replace entity @s hotbar.4 with minecraft:ice[minecraft:custom_data={mm_shop_freeze_real:1b},minecraft:custom_name={"text":"Freeze Murderers","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
 
 #mm_shop_darkness_real
-execute store success score @s TempCalc if items entity @s player.cursor minecraft:sculk_sensor[minecraft:custom_data={mm_shop_darkness_real:1b}]
+execute store success score @s TempCalc if items entity @s player.cursor minecraft:sculk[minecraft:custom_data={mm_shop_darkness_real:1b}]
 execute if score @s TempCalc matches 1 run item replace entity @s player.cursor with air
-execute if score @s TempCalc matches 1 run item replace entity @s hotbar.4 with minecraft:sculk_sensor[minecraft:custom_data={mm_shop_darkness_real:1b},minecraft:custom_name={"text":"Give Players Darkness","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
-execute store result score @s TempCalc run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_darkness_real:1b}] 0
-execute if score @s TempCalc matches 2.. run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_darkness_real:1b}]
-execute if score @s TempCalc matches 2.. run item replace entity @s hotbar.4 with minecraft:sculk_sensor[minecraft:custom_data={mm_shop_darkness_real:1b},minecraft:custom_name={"text":"Give Players Darkness","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
-execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}]}] run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_darkness_real:1b}]
-execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}]}] run item replace entity @s hotbar.4 with minecraft:sculk_sensor[minecraft:custom_data={mm_shop_darkness_real:1b},minecraft:custom_name={"text":"Give Players Darkness","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s TempCalc matches 1 run item replace entity @s hotbar.4 with minecraft:sculk[minecraft:custom_data={mm_shop_darkness_real:1b},minecraft:custom_name={"text":"Give Players Darkness","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute store result score @s TempCalc run clear @s minecraft:sculk[minecraft:custom_data={mm_shop_darkness_real:1b}] 0
+execute if score @s TempCalc matches 2.. run clear @s minecraft:sculk[minecraft:custom_data={mm_shop_darkness_real:1b}]
+execute if score @s TempCalc matches 2.. run item replace entity @s hotbar.4 with minecraft:sculk[minecraft:custom_data={mm_shop_darkness_real:1b},minecraft:custom_name={"text":"Give Players Darkness","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}]}] run clear @s minecraft:sculk[minecraft:custom_data={mm_shop_darkness_real:1b}]
+execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_darkness_real:1b}}}]}] run item replace entity @s hotbar.4 with minecraft:sculk[minecraft:custom_data={mm_shop_darkness_real:1b},minecraft:custom_name={"text":"Give Players Darkness","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
 
 #mm_shop_murderer_deceive_real
 execute store success score @s TempCalc if items entity @s player.cursor minecraft:player_head[minecraft:custom_data={mm_shop_murderer_deceive_real:1b}]
@@ -139,6 +139,36 @@ execute if score @s TempCalc matches 2.. run clear @s minecraft:arrow[minecraft:
 execute if score @s TempCalc matches 2.. run item replace entity @s hotbar.4 with minecraft:arrow[minecraft:custom_data={mm_shop_frenzy_real:1b},minecraft:custom_name={"text":"Detective Rapid-Fires Arrows","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
 execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}]}] run clear @s minecraft:arrow[minecraft:custom_data={mm_shop_frenzy_real:1b}]
 execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_frenzy_real:1b}}}]}] run item replace entity @s hotbar.4 with minecraft:arrow[minecraft:custom_data={mm_shop_frenzy_real:1b},minecraft:custom_name={"text":"Detective Rapid-Fires Arrows","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+
+#mm_shop_smell_real
+execute store success score @s TempCalc if items entity @s player.cursor minecraft:rabbit_foot[minecraft:custom_data={mm_shop_smell_real:1b}]
+execute if score @s TempCalc matches 1 run item replace entity @s player.cursor with air
+execute if score @s TempCalc matches 1 run item replace entity @s hotbar.4 with minecraft:rabbit_foot[minecraft:custom_data={mm_shop_smell_real:1b},minecraft:custom_name={"text":"Detect Players","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute store result score @s TempCalc run clear @s minecraft:rabbit_foot[minecraft:custom_data={mm_shop_smell_real:1b}] 0
+execute if score @s TempCalc matches 2.. run clear @s minecraft:rabbit_foot[minecraft:custom_data={mm_shop_smell_real:1b}]
+execute if score @s TempCalc matches 2.. run item replace entity @s hotbar.4 with minecraft:rabbit_foot[minecraft:custom_data={mm_shop_smell_real:1b},minecraft:custom_name={"text":"Detect Players","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_smell_real:1b}}}]}] run clear @s minecraft:rabbit_foot[minecraft:custom_data={mm_shop_smell_real:1b}]
+execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_smell_real:1b}}}]}] run item replace entity @s hotbar.4 with minecraft:rabbit_foot[minecraft:custom_data={mm_shop_smell_real:1b},minecraft:custom_name={"text":"Detect Players","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+
+#mm_shop_hear_real
+execute store success score @s TempCalc if items entity @s player.cursor minecraft:sculk_sensor[minecraft:custom_data={mm_shop_hear_real:1b}]
+execute if score @s TempCalc matches 1 run item replace entity @s player.cursor with air
+execute if score @s TempCalc matches 1 run item replace entity @s hotbar.4 with minecraft:sculk_sensor[minecraft:custom_data={mm_shop_hear_real:1b},minecraft:custom_name={"text":"Hear Murderer","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute store result score @s TempCalc run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_hear_real:1b}] 0
+execute if score @s TempCalc matches 2.. run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_hear_real:1b}]
+execute if score @s TempCalc matches 2.. run item replace entity @s hotbar.4 with minecraft:sculk_sensor[minecraft:custom_data={mm_shop_hear_real:1b},minecraft:custom_name={"text":"Hear Murderer","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_hear_real:1b}}}]}] run clear @s minecraft:sculk_sensor[minecraft:custom_data={mm_shop_hear_real:1b}]
+execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_hear_real:1b}}}]}] run item replace entity @s hotbar.4 with minecraft:sculk_sensor[minecraft:custom_data={mm_shop_hear_real:1b},minecraft:custom_name={"text":"Hear Murderer","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+
+#mm_shop_sight_real
+execute store success score @s TempCalc if items entity @s player.cursor minecraft:ender_eye[minecraft:custom_data={mm_shop_sight_real:1b}]
+execute if score @s TempCalc matches 1 run item replace entity @s player.cursor with air
+execute if score @s TempCalc matches 1 run item replace entity @s hotbar.4 with minecraft:ender_eye[minecraft:custom_data={mm_shop_sight_real:1b},minecraft:custom_name={"text":"See Your Target","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute store result score @s TempCalc run clear @s minecraft:ender_eye[minecraft:custom_data={mm_shop_sight_real:1b}] 0
+execute if score @s TempCalc matches 2.. run clear @s minecraft:ender_eye[minecraft:custom_data={mm_shop_sight_real:1b}]
+execute if score @s TempCalc matches 2.. run item replace entity @s hotbar.4 with minecraft:ender_eye[minecraft:custom_data={mm_shop_sight_real:1b},minecraft:custom_name={"text":"See Your Target","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
+execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_sight_real:1b}}}]}] run clear @s minecraft:ender_eye[minecraft:custom_data={mm_shop_sight_real:1b}]
+execute if score @s TempCalc matches 1 unless entity @s[nbt={Inventory:[{Slot:4b,components:{"minecraft:custom_data":{mm_shop_sight_real:1b}}}]}] run item replace entity @s hotbar.4 with minecraft:ender_eye[minecraft:custom_data={mm_shop_sight_real:1b},minecraft:custom_name={"text":"See Your Target","color":"aqua","italic":false},minecraft:food={nutrition:0,saturation:0,can_always_eat:true},minecraft:consumable={consume_seconds:2147483647}]
 
 #mm_parkour_reset
 execute store success score @s TempCalc if items entity @s player.cursor minecraft:paper[minecraft:custom_data={mm_parkour_reset:1b}]

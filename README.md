@@ -41,6 +41,9 @@ Murderer:
 Jester:
 /summon minecraft:interaction ~-0.2 ~1.0 ~ {Rotation:[-90f,0f],Tags:["jester_shop"],width:1.0,height:1.0}
 /summon minecraft:text_display ~-0.2 ~1.5 ~ {Rotation:[-90f,0f],Tags:["jester_shop_display"],text:{text:"Jester",color:"light_purple"},billboard:"fixed"}
+Mutant:
+/summon minecraft:interaction ~-0.2 ~1.0 ~ {Rotation:[-90f,0f],Tags:["mutant_shop"],width:1.0,height:1.0}
+/summon minecraft:text_display ~-0.2 ~1.5 ~ {Rotation:[-90f,0f],Tags:["mutant_shop_display"],text:{text:"Mutant",color:"dark_green"},billboard:"fixed"}
 
 Personal stats display
 /summon minecraft:text_display ~ ~ ~ {Rotation:[90f,0f],Tags:["stats_display"],text:{text:"Stats",color:"green"},billboard:"fixed"}
@@ -66,6 +69,8 @@ level run door:
 Debug:
 /scoreboard players set DebugMode config [0 or 1]
 
+Resource pack SHA1:
+certutil -hashfile mm_resources.zip SHA1
 
 To do:
 -Murderers see each other
