@@ -26,6 +26,8 @@ scoreboard objectives add ParkourCP dummy
 scoreboard objectives add RangeId dummy
 scoreboard objectives add MutantHold dummy
 scoreboard objectives add MutantCooldown dummy
+scoreboard objectives add distance dummy
+
 scoreboard players set #20 MutantCooldown 20
 
 scoreboard objectives add TotemUsed minecraft.used:minecraft.totem_of_undying
@@ -70,6 +72,10 @@ scoreboard objectives add SpectatorEffects dummy
 scoreboard objectives add GameInfo trigger
 
 scoreboard objectives add Left minecraft.custom:minecraft.leave_game
+
+bossbar add mm:mutant_compass "Target"
+bossbar set mm:mutant_compass color green
+bossbar set mm:mutant_compass visible false
 
 #Game master
 scoreboard objectives add GmVote trigger

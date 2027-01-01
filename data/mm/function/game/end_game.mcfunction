@@ -68,6 +68,9 @@ tag @a remove mm_was_mutant
 scoreboard players set @a EnforceTimer 0
 scoreboard players set @a SpectatorEffects 0
 
+scoreboard players set #sightTimer timer 0
+bossbar set mm:mutant_compass visible false
+
 #Remove forceload from backrooms level 1 lights
 forceload remove 209 -347 325 -264
 

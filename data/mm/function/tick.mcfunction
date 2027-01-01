@@ -145,6 +145,15 @@ function mm:shop/freeze_tick
 #Run function to enable the decoy
 function mm:shop/decoy_tick
 
+#Run function to enable mutant smell
+execute if score #smellTimer timer matches 1.. run function mm:shop/smell_tick
+
+#Run function to enable mutant hear
+execute if score #hearTimer timer matches 1.. run function mm:shop/hear_tick
+
+#Run function to enable mutant sight
+execute if score #sightTimer timer matches 1.. run function mm:shop/sight_tick
+
 #Enable fly_tick function
 function mm:throw_sword/fly_tick
 
